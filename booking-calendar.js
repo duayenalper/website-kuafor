@@ -24,7 +24,6 @@
   if (schedule) booking.searchParams.set('hl', english ? 'en' : 'tr');
   link.href = booking.href;
   panel.hidden = false;
-  section.querySelector('.appointment-layout').classList.add('has-schedule');
   section.querySelector('.appointment-copy').textContent = english
     ? 'Choose a time with Google Calendar or ask the salon about a service on WhatsApp.'
     : 'Google Takvim’den saatini seçebilir veya hizmetler hakkında WhatsApp’tan salona ulaşabilirsin.';

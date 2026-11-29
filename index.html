@@ -11,7 +11,7 @@
   <meta name="description" content="İsmail Gül Saloon. Ankara Oran’da erkek saç kesimi, sakal tıraşı, renklendirme ve şekillendirme. Hizmetleri keşfedin, randevu için salona ulaşın.">
   <title>İsmail Gül Saloon — Oran, Ankara · Erkek Kuaförü</title>
   <link rel="icon" href="assets/signet.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="saloon.css"><link rel="stylesheet" href="effects.css"><link rel="stylesheet" href="scenes.css"><link rel="stylesheet" href="chrome.css">
+  <link rel="stylesheet" href="saloon.css"><link rel="stylesheet" href="effects.css"><link rel="stylesheet" href="scenes.css"><link rel="stylesheet" href="mirror-scroll.css"><link rel="stylesheet" href="chrome.css">
   <script defer src="effects.js"></script><script defer src="chrome.js"></script>
   <link rel="stylesheet" href="booking-calendar.css"><script defer src="salon-config.js"></script><script defer src="booking-calendar.js"></script>
   <script defer src="language.js"></script>
@@ -26,20 +26,16 @@
     </a>
     <nav class="ig-desktop-nav" aria-label="Ana menü">
       <a href="#baslangic" data-section="baslangic" aria-current="location">Başlangıç</a>
-      <a href="#detay" data-section="detay">Kesim detayı</a>
+      <a href="#hizmetler" data-section="hizmetler">Hizmetler</a>
       <a href="#ayna" data-section="ayna">Ayna</a>
-      <a href="#salon" data-section="salon">Konum</a>
+      <a href="#salon" data-section="salon">Salon</a>
     </nav>
     <nav class="ig-language" aria-label="Dil seçimi"><span lang="tr" aria-label="Türkçe" aria-current="page">TR</span><a data-switch-language href="en/" lang="en" hreflang="en" aria-label="English">EN</a></nav>
     <a class="ig-header-book" href="#randevu" data-section="randevu"><svg class="ig-icon" aria-hidden="true"><use href="#ig-calendar"/></svg> Randevu al</a>
     <button class="ig-menu-button" type="button" aria-expanded="false" aria-controls="ig-mobile-menu"><span>Menü</span><span class="ig-menu-lines" aria-hidden="true"></span></button>
   </div>
   <nav id="ig-mobile-menu" class="ig-mobile-menu" aria-label="Salon menüsü" hidden>
-      <a href="#baslangic" data-section="baslangic" aria-current="location">Başlangıç</a>
-      <a href="#detay" data-section="detay">Kesim detayı</a>
-      <a href="#randevu" data-section="randevu">Randevu al</a>
-      <a href="#ayna" data-section="ayna">Ayna</a>
-      <a href="#salon" data-section="salon">Konum</a>
+    <a href="#baslangic">Başlangıç</a><a href="#hizmetler">Hizmetler</a><a href="#ayna">Ayna</a><a href="#salon">Salon ve iletişim</a>
   </nav>
 </header>
 
@@ -66,60 +62,58 @@
   </div>
 </section>
 
-<section id="detay" class="scroll-scene" data-scene="detail" aria-labelledby="detay-title">
-  <div class="scene-stage">
-    <img class="scene-photo" src="assets/detail-fade.webp" width="833" height="1250" alt="Erkek saç kesiminde şakak ve ense arasındaki kısa geçiş." loading="lazy" decoding="async">
-    <div class="scene-veil" aria-hidden="true"></div>
-    <div class="scene-line" aria-hidden="true"></div>
-    <div class="scene-scissors" aria-hidden="true"><svg viewBox="0 0 100 54" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
-          <g class="fx-blade fx-blade-top"><ellipse cx="17" cy="12" rx="9" ry="6.7" transform="rotate(-24 17 12)"/><path d="M25.5 13.5c9.3 2.2 17.1 7.8 23 13.3L93 37.3l-44.8-7.6"/></g>
-          <g class="fx-blade fx-blade-bottom"><ellipse cx="15.4" cy="39.6" rx="8.5" ry="6.3" transform="rotate(-31 15.4 39.6)"/><path d="M22.2 35.3c9.8-3.5 17.5-6.3 25.5-8.1L92.6 10l-42.9 19M8.2 44c-1.1 2.7-3.4 5.4-5.7 6.7"/></g>
-          <circle cx="48.5" cy="27.8" r="2.3" fill="currentColor" stroke="none"/>
-        </svg></div>
-    <div class="scene-copy">
-      <p class="scene-eyebrow">Kesim detayı</p>
-      <h2 id="detay-title">Milim milim<br><em>işçilik.</em></h2>
-      <p class="scene-description">Şakaktan enseye, geçişin izini sür.</p>
+<div class="details-ribbon"><div class="ig-frame ribbon-inner">
+ <a href="#salon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Yukarı Dikmen, Çankaya</a>
+ <a href="#salon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Pzt – Cmt <span>09.00 – 20.00</span></a>
+ <a href="https://www.instagram.com/ismailgulsaloon/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg>@ismailgulsaloon</a>
+</div></div>
+<section class="menu-section" id="hizmetler" aria-labelledby="menu-title"><div class="ig-frame">
+  <div class="section-head"><div><p class="eyeline"><span class="dash"></span> Hizmetler</p><h2 id="menu-title">Saç, sakal <em>ve stil.</em></h2></div>
+    <p>Kesimini seç. İstediğin görünümü ve uygun randevu saatini salonla birlikte belirle.</p></div>
+  <div class="service-cards">
+   <article class="service-card"><div class="photo-frame"><img loading="lazy" src="assets/detail-classic.webp" alt="Erkek saç kesiminde form ve doku" width="720" height="850"></div><div class="card-text"><h3>Saç kesimi</h3><p>Klasik kesimlerden kısa geçişlere, yüz hatlarına uygun form.</p><a class="text-action" href="#salon" data-booking data-service="Saç kesimi">Kesim için randevu</a></div></article>
+   <article class="service-card"><div class="photo-frame"><img loading="lazy" src="assets/detail-beard.webp" alt="Sakal çizgisi ve tıraş detayı" width="720" height="850"></div><div class="card-text"><h3>Sakal tıraşı</h3><p>Sakal boyu, yanak ve boyun çizgisinde dengeli bir bitiş.</p><a class="text-action" href="#salon" data-booking data-service="Sakal tıraşı">Sakal için randevu</a></div></article>
+   <article class="service-card"><div class="photo-frame"><img loading="lazy" src="assets/detail-fade.webp" alt="Saçta doku ve şekillendirme detayı" width="720" height="850"></div><div class="card-text"><h3>Renk ve şekillendirme</h3><p>Saçının tonu, hareketi ve günlük kullanımına göre son dokunuş.</p><a class="text-action" href="#salon" data-booking data-service="Renk ve şekillendirme">Stil için randevu</a></div></article>
+  </div>
+</div></section>
+
+<section id="detay" class="fx-chapter fx-precision" data-fx="precision" style="--fx-split: 56%" aria-labelledby="fx-prec-title">
+  <div class="fx-prec-inner">
+    <p class="fx-kicker"><i aria-hidden="true"></i>Kesim detayı</p>
+    <h3 id="fx-prec-title">Milim milim<br><em>işçilik.</em></h3>
+    <div class="fx-terms" aria-hidden="true"><span>Kesit</span><span>Açı</span><span>Doku</span><span>Denge</span></div>
+    <div class="fx-compare fx-visual">
+      <div class="fx-photo-wrap fx-soft"><img src="assets/detail-fade.webp" width="840" height="840" alt="Erkek saç kesiminde doku ve geçiş detayı" loading="lazy" decoding="async"></div>
+      <div class="fx-layer" aria-hidden="true"><div class="fx-photo-wrap"><img src="assets/detail-fade.webp" width="840" height="840" loading="lazy" decoding="async" alt=""></div></div>
+      <span class="fx-divider" aria-hidden="true"><span class="fx-grip"><i></i><i></i></span></span>
+      <span class="fx-corner left" aria-hidden="true">Net</span><span class="fx-corner right" aria-hidden="true">Flu</span>
+      <input class="fx-range" type="range" min="0" max="100" value="56" step="1" aria-label="Fotoğraftaki net ve flu alanların sınırını ayarla" aria-describedby="fx-prec-help">
     </div>
-    <div class="scene-foot">
-      <span class="scene-hint">Netleştirmek için kaydır</span>
-      <a class="scene-skip" href="#randevu">Randevu al</a>
-    </div>
+    <div class="fx-caption"><span id="fx-prec-help">Detayı görmek için kaydır.</span><button class="fx-switch" data-fx-switch type="button">Netleştir</button></div>
   </div>
 </section>
 
 <section class="appointment" id="randevu" aria-labelledby="appointment-title">
-  <div class="ig-frame">
-    <div class="appointment-layout">
-      <div class="appointment-intro">
-        <p class="eyeline"><span class="dash"></span>Randevu</p>
-        <h2 id="appointment-title">Koltuk <em>senin.</em></h2>
-        <p class="appointment-copy">Hizmetini seç, uygun saatleri ve fiyatı WhatsApp’tan sor. Randevunu salon onaylar.</p>
-        <a class="appointment-call" href="tel:+905308496489"><svg class="icon" aria-hidden="true"><use href="#ig-phone"/></svg>Salonu ara</a>
+  <div class="ig-frame appointment-layout">
+    <div class="appointment-summary">
+      <div>
+        <h2 id="appointment-title">Randevu.</h2>
+        <p class="appointment-copy">Hizmetini ve tercih ettiğin günü paylaş. Randevu saatini ve ücreti salon WhatsApp’tan teyit eder.</p>
       </div>
-      <div class="appointment-schedule" data-schedule hidden>
-        <div class="appointment-schedule-head">
-          <h3>Uygun saatler</h3>
-          <a data-schedule-link target="_blank" rel="noopener noreferrer">Google Takvim’i aç ↗</a>
-        </div>
-      </div>
-      <div class="appointment-services" id="hizmetler" aria-labelledby="appointment-services-title">
-        <h3 id="appointment-services-title">Hizmetini seç</h3>
-      <a class="appointment-service" href="https://wa.me/905308496489?text=Merhaba%2C%20sa%C3%A7%20kesimi%20i%C3%A7in%20randevu%20almak%20istiyorum.%20Uygun%20saatleri%20ve%20i%C5%9Flem%20%C3%BCcretini%20payla%C5%9Fabilir%20misiniz%3F" data-booking data-service="Saç kesimi" aria-haspopup="dialog">
-        <img src="assets/detail-classic.webp" alt="" width="78" height="69" loading="lazy"><span>Saç kesimi</span>
-      </a>
-      <a class="appointment-service" href="https://wa.me/905308496489?text=Merhaba%2C%20sakal%20t%C4%B1ra%C5%9F%C4%B1%20i%C3%A7in%20randevu%20almak%20istiyorum.%20Uygun%20saatleri%20ve%20i%C5%9Flem%20%C3%BCcretini%20payla%C5%9Fabilir%20misiniz%3F" data-booking data-service="Sakal tıraşı" aria-haspopup="dialog">
-        <img src="assets/detail-beard.webp" alt="" width="78" height="69" loading="lazy"><span>Sakal tıraşı</span>
-      </a>
-      <a class="appointment-service" href="https://wa.me/905308496489?text=Merhaba%2C%20renk%20ve%20%C5%9Fekillendirme%20i%C3%A7in%20randevu%20almak%20istiyorum.%20Uygun%20saatleri%20ve%20i%C5%9Flem%20%C3%BCcretini%20payla%C5%9Fabilir%20misiniz%3F" data-booking data-service="Renk ve şekillendirme" aria-haspopup="dialog">
-        <img src="assets/detail-fade.webp" alt="" width="78" height="69" loading="lazy"><span>Renk ve şekillendirme</span>
-      </a>
+      <a class="ig-sheet-link ig-sheet-primary appointment-request" href="https://wa.me/905308496489" data-booking aria-haspopup="dialog"><svg class="ig-icon" aria-hidden="true"><use href="#ig-message"/></svg>WhatsApp ile randevu iste</a>
+    </div>
+    <div class="appointment-schedule" data-schedule hidden>
+      <div class="appointment-schedule-head">
+        <h3>Uygun saatler</h3>
+        <a data-schedule-link target="_blank" rel="noopener noreferrer">Google Takvim’i aç ↗</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="fx-chapter fx-mirror" data-fx="mirror" style="--fx-split: 52%" id="ayna" aria-labelledby="fx-mirror-title">
+<section class="mirror-track fx-chapter" id="ayna" aria-labelledby="fx-mirror-title">
+  <div class="mirror-sticky">
+    <section class="fx-mirror" data-fx="mirror" style="--fx-split: 52%" aria-labelledby="fx-mirror-title">
       <div class="fx-mirror-inner">
         <p class="fx-kicker"><i aria-hidden="true"></i>Ayna</p>
         <div class="fx-mirror-layout">
@@ -129,11 +123,13 @@
             <span class="fx-divider" aria-hidden="true"><span class="fx-grip"><i></i><i></i></span></span>
             <input class="fx-range" type="range" min="0" max="100" value="52" step="1" aria-label="Ayna yansımasını netleştir" aria-describedby="fx-mirror-help">
           </div>
-          <h2 id="fx-mirror-title">Son bir<br><em>bakış.</em></h2>
+          <h3 id="fx-mirror-title">Son bir<br><em>bakış.</em></h3>
         </div>
         <div class="fx-caption"><span id="fx-mirror-help">Aynayı kaydır.</span><button class="fx-switch" data-fx-switch type="button">Netleştir</button></div>
       </div>
     </section>
+  </div>
+</section>
 
 <section class="salon-info" id="salon" aria-labelledby="salon-title"><div class="ig-frame visit-grid">
  <div class="visit-lead"><p class="eyeline"><span class="dash"></span> Ziyaret</p><h2 id="salon-title">Oran’da<br><em>buluşalım.</em></h2>
@@ -161,10 +157,10 @@
 </svg>
 <nav class="ig-tabs" aria-label="Alt menü">
   <a href="#baslangic" data-section="baslangic" aria-current="location"><svg class="ig-icon" aria-hidden="true"><use href="#ig-home"/></svg><span>Ana sayfa</span></a>
-  <a href="#detay" data-section="detay"><svg class="ig-icon" aria-hidden="true"><use href="#ig-scissors"/></svg><span>Detay</span></a>
-  <a href="#randevu" data-section="randevu"><svg class="ig-icon" aria-hidden="true"><use href="#ig-calendar"/></svg><span>Randevu</span></a>
+  <a href="#hizmetler" data-section="hizmetler"><svg class="ig-icon" aria-hidden="true"><use href="#ig-scissors"/></svg><span>Hizmetler</span></a>
   <a href="#ayna" data-section="ayna"><svg class="ig-icon" aria-hidden="true"><use href="#ig-mirror"/></svg><span>Ayna</span></a>
   <a href="#salon" data-section="salon"><svg class="ig-icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Konum</span></a>
+  <a href="#randevu" data-section="randevu"><svg class="ig-icon" aria-hidden="true"><use href="#ig-calendar"/></svg><span>Randevu</span></a>
 </nav>
 <dialog class="ig-booking-sheet" id="ig-booking-sheet" aria-labelledby="ig-booking-title" aria-describedby="ig-booking-lead">
   <div class="ig-sheet-body">

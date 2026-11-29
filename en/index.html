@@ -11,7 +11,7 @@
   <meta name="description" content="Men’s haircuts, beard trims, colour and styling at İsmail Gül Saloon in Oran, Ankara. Explore our services, find the salon and book a visit.">
   <title>İsmail Gül Saloon — Men’s Barbershop in Oran, Ankara</title>
   <link rel="icon" href="../assets/signet.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../saloon.css"><link rel="stylesheet" href="../effects.css"><link rel="stylesheet" href="../scenes.css"><link rel="stylesheet" href="../chrome.css">
+  <link rel="stylesheet" href="../saloon.css"><link rel="stylesheet" href="../effects.css"><link rel="stylesheet" href="../scenes.css"><link rel="stylesheet" href="../mirror-scroll.css"><link rel="stylesheet" href="../chrome.css">
   <script defer src="../effects.js"></script><script defer src="../chrome.js"></script>
   <link rel="stylesheet" href="../booking-calendar.css"><script defer src="../salon-config.js"></script><script defer src="../booking-calendar.js"></script>
   <script defer src="../language.js"></script>
@@ -26,20 +26,16 @@
     </a>
     <nav class="ig-desktop-nav" aria-label="Main navigation">
       <a href="#baslangic" data-section="baslangic" aria-current="location">Home</a>
-      <a href="#detay" data-section="detay">Cut detail</a>
+      <a href="#hizmetler" data-section="hizmetler">Services</a>
       <a href="#ayna" data-section="ayna">Mirror</a>
-      <a href="#salon" data-section="salon">Location</a>
+      <a href="#salon" data-section="salon">Visit</a>
     </nav>
     <nav class="ig-language" aria-label="Language"><a data-switch-language href="../" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a><span lang="en" aria-label="English" aria-current="page">EN</span></nav>
     <a class="ig-header-book" href="#randevu" data-section="randevu"><svg class="ig-icon" aria-hidden="true"><use href="#ig-calendar"/></svg> Book a visit</a>
     <button class="ig-menu-button" type="button" aria-expanded="false" aria-controls="ig-mobile-menu"><span>Menu</span><span class="ig-menu-lines" aria-hidden="true"></span></button>
   </div>
   <nav id="ig-mobile-menu" class="ig-mobile-menu" aria-label="Salon navigation" hidden>
-      <a href="#baslangic" data-section="baslangic" aria-current="location">Home</a>
-      <a href="#detay" data-section="detay">Cut detail</a>
-      <a href="#randevu" data-section="randevu">Book a visit</a>
-      <a href="#ayna" data-section="ayna">Mirror</a>
-      <a href="#salon" data-section="salon">Location</a>
+    <a href="#baslangic">Home</a><a href="#hizmetler">Services</a><a href="#ayna">Mirror</a><a href="#salon">Visit &amp; contact</a>
   </nav>
 </header>
 
@@ -66,60 +62,58 @@
   </div>
 </section>
 
-<section id="detay" class="scroll-scene" data-scene="detail" aria-labelledby="detay-title">
-  <div class="scene-stage">
-    <img class="scene-photo" src="../assets/detail-fade.webp" width="833" height="1250" alt="A close fade along the side of a man’s head." loading="lazy" decoding="async">
-    <div class="scene-veil" aria-hidden="true"></div>
-    <div class="scene-line" aria-hidden="true"></div>
-    <div class="scene-scissors" aria-hidden="true"><svg viewBox="0 0 100 54" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
-          <g class="fx-blade fx-blade-top"><ellipse cx="17" cy="12" rx="9" ry="6.7" transform="rotate(-24 17 12)"/><path d="M25.5 13.5c9.3 2.2 17.1 7.8 23 13.3L93 37.3l-44.8-7.6"/></g>
-          <g class="fx-blade fx-blade-bottom"><ellipse cx="15.4" cy="39.6" rx="8.5" ry="6.3" transform="rotate(-31 15.4 39.6)"/><path d="M22.2 35.3c9.8-3.5 17.5-6.3 25.5-8.1L92.6 10l-42.9 19M8.2 44c-1.1 2.7-3.4 5.4-5.7 6.7"/></g>
-          <circle cx="48.5" cy="27.8" r="2.3" fill="currentColor" stroke="none"/>
-        </svg></div>
-    <div class="scene-copy">
-      <p class="scene-eyebrow">The detail</p>
-      <h2 id="detay-title">Every line<br><em>counts.</em></h2>
-      <p class="scene-description">The fade, from temple to nape.</p>
+<div class="details-ribbon"><div class="ig-frame ribbon-inner">
+ <a href="#salon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Yukarı Dikmen, Çankaya</a>
+ <a href="#salon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Mon–Sat <span>09:00–20:00</span></a>
+ <a href="https://www.instagram.com/ismailgulsaloon/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg>@ismailgulsaloon</a>
+</div></div>
+<section class="menu-section" id="hizmetler" aria-labelledby="menu-title"><div class="ig-frame">
+  <div class="section-head"><div><p class="eyeline"><span class="dash"></span> Services</p><h2 id="menu-title">Hair, beard <em>&amp; style.</em></h2></div>
+    <p>Choose a service, then tell us the look you have in mind and when you’d like to come in.</p></div>
+  <div class="service-cards">
+   <article class="service-card"><div class="photo-frame"><img loading="lazy" src="../assets/detail-classic.webp" alt="Short haircut with a softly textured finish" width="720" height="850"></div><div class="card-text"><h3>Haircut</h3><p>From classic scissor cuts to close fades, a shape that suits your features.</p><a class="text-action" href="#salon" data-booking data-service="Haircut">Book a haircut</a></div></article>
+   <article class="service-card"><div class="photo-frame"><img loading="lazy" src="../assets/detail-beard.webp" alt="Close-up of a shaped beard" width="720" height="850"></div><div class="card-text"><h3>Beard trim</h3><p>The length you like, with clean lines along the cheeks and neckline.</p><a class="text-action" href="#salon" data-booking data-service="Beard trim">Book a beard trim</a></div></article>
+   <article class="service-card"><div class="photo-frame"><img loading="lazy" src="../assets/detail-fade.webp" alt="Detail of a textured, styled haircut" width="720" height="850"></div><div class="card-text"><h3>Colour &amp; styling</h3><p>Colour and texture chosen for the way you wear your hair every day.</p><a class="text-action" href="#salon" data-booking data-service="Colour &amp; styling">Book colour &amp; styling</a></div></article>
+  </div>
+</div></section>
+
+<section id="detay" class="fx-chapter fx-precision" data-fx="precision" style="--fx-split: 56%" aria-labelledby="fx-prec-title">
+  <div class="fx-prec-inner">
+    <p class="fx-kicker"><i aria-hidden="true"></i>Cut detail</p>
+    <h3 id="fx-prec-title">Every millimetre<br><em>matters.</em></h3>
+    <div class="fx-terms" aria-hidden="true"><span>Section</span><span>Angle</span><span>Texture</span><span>Balance</span></div>
+    <div class="fx-compare fx-visual">
+      <div class="fx-photo-wrap fx-soft"><img src="../assets/detail-fade.webp" width="840" height="840" alt="Close-up of the texture and fade of a haircut" loading="lazy" decoding="async"></div>
+      <div class="fx-layer" aria-hidden="true"><div class="fx-photo-wrap"><img src="../assets/detail-fade.webp" width="840" height="840" loading="lazy" decoding="async" alt=""></div></div>
+      <span class="fx-divider" aria-hidden="true"><span class="fx-grip"><i></i><i></i></span></span>
+      <span class="fx-corner left" aria-hidden="true">Sharp</span><span class="fx-corner right" aria-hidden="true">Soft</span>
+      <input class="fx-range" type="range" min="0" max="100" value="56" step="1" aria-label="Adjust the boundary between the sharp and blurred areas of the photo" aria-describedby="fx-prec-help">
     </div>
-    <div class="scene-foot">
-      <span class="scene-hint">Scroll to bring into focus</span>
-      <a class="scene-skip" href="#randevu">Book a visit</a>
-    </div>
+    <div class="fx-caption"><span id="fx-prec-help">Slide to see the detail.</span><button class="fx-switch" data-fx-switch type="button">Bring into focus</button></div>
   </div>
 </section>
 
 <section class="appointment" id="randevu" aria-labelledby="appointment-title">
-  <div class="ig-frame">
-    <div class="appointment-layout">
-      <div class="appointment-intro">
-        <p class="eyeline"><span class="dash"></span>Appointments</p>
-        <h2 id="appointment-title">Take a <em>seat.</em></h2>
-        <p class="appointment-copy">Choose a service to ask about times and prices on WhatsApp. The salon will confirm your appointment.</p>
-        <a class="appointment-call" href="tel:+905308496489"><svg class="icon" aria-hidden="true"><use href="#ig-phone"/></svg>Call the salon</a>
+  <div class="ig-frame appointment-layout">
+    <div class="appointment-summary">
+      <div>
+        <h2 id="appointment-title">Appointments.</h2>
+        <p class="appointment-copy">Tell us which service and day you’d like. The salon will confirm the time and price on WhatsApp.</p>
       </div>
-      <div class="appointment-schedule" data-schedule hidden>
-        <div class="appointment-schedule-head">
-          <h3>Available times</h3>
-          <a data-schedule-link target="_blank" rel="noopener noreferrer">Open Google Calendar ↗</a>
-        </div>
-      </div>
-      <div class="appointment-services" id="hizmetler" aria-labelledby="appointment-services-title">
-        <h3 id="appointment-services-title">Choose a service</h3>
-      <a class="appointment-service" href="https://wa.me/905308496489?text=Hello%2C%20I%E2%80%99d%20like%20to%20book%20an%20appointment%20for%20Haircut.%20Could%20you%20let%20me%20know%20your%20available%20times%20and%20the%20price%3F" data-booking data-service="Haircut" aria-haspopup="dialog">
-        <img src="../assets/detail-classic.webp" alt="" width="78" height="69" loading="lazy"><span>Haircut</span>
-      </a>
-      <a class="appointment-service" href="https://wa.me/905308496489?text=Hello%2C%20I%E2%80%99d%20like%20to%20book%20an%20appointment%20for%20Beard%20trim.%20Could%20you%20let%20me%20know%20your%20available%20times%20and%20the%20price%3F" data-booking data-service="Beard trim" aria-haspopup="dialog">
-        <img src="../assets/detail-beard.webp" alt="" width="78" height="69" loading="lazy"><span>Beard trim</span>
-      </a>
-      <a class="appointment-service" href="https://wa.me/905308496489?text=Hello%2C%20I%E2%80%99d%20like%20to%20book%20an%20appointment%20for%20Colour%20%26%20styling.%20Could%20you%20let%20me%20know%20your%20available%20times%20and%20the%20price%3F" data-booking data-service="Colour &amp; styling" aria-haspopup="dialog">
-        <img src="../assets/detail-fade.webp" alt="" width="78" height="69" loading="lazy"><span>Colour &amp; styling</span>
-      </a>
+      <a class="ig-sheet-link ig-sheet-primary appointment-request" href="https://wa.me/905308496489" data-booking aria-haspopup="dialog"><svg class="ig-icon" aria-hidden="true"><use href="#ig-message"/></svg>Request a visit on WhatsApp</a>
+    </div>
+    <div class="appointment-schedule" data-schedule hidden>
+      <div class="appointment-schedule-head">
+        <h3>Available times</h3>
+        <a data-schedule-link target="_blank" rel="noopener noreferrer">Open Google Calendar ↗</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="fx-chapter fx-mirror" data-fx="mirror" style="--fx-split: 52%" id="ayna" aria-labelledby="fx-mirror-title">
+<section class="mirror-track fx-chapter" id="ayna" aria-labelledby="fx-mirror-title">
+  <div class="mirror-sticky">
+    <section class="fx-mirror" data-fx="mirror" style="--fx-split: 52%" aria-labelledby="fx-mirror-title">
       <div class="fx-mirror-inner">
         <p class="fx-kicker"><i aria-hidden="true"></i>Mirror</p>
         <div class="fx-mirror-layout">
@@ -129,11 +123,13 @@
             <span class="fx-divider" aria-hidden="true"><span class="fx-grip"><i></i><i></i></span></span>
             <input class="fx-range" type="range" min="0" max="100" value="52" step="1" aria-label="Adjust the focus of the mirror reflection" aria-describedby="fx-mirror-help">
           </div>
-          <h2 id="fx-mirror-title">One last<br><em>look.</em></h2>
+          <h3 id="fx-mirror-title">One last<br><em>look.</em></h3>
         </div>
         <div class="fx-caption"><span id="fx-mirror-help">Slide across the mirror.</span><button class="fx-switch" data-fx-switch type="button">Bring into focus</button></div>
       </div>
     </section>
+  </div>
+</section>
 
 <section class="salon-info" id="salon" aria-labelledby="salon-title"><div class="ig-frame visit-grid">
  <div class="visit-lead"><p class="eyeline"><span class="dash"></span> Visit</p><h2 id="salon-title">Meet us<br><em>in Oran.</em></h2>
@@ -161,10 +157,10 @@
 </svg>
 <nav class="ig-tabs" aria-label="Quick navigation">
   <a href="#baslangic" data-section="baslangic" aria-current="location"><svg class="ig-icon" aria-hidden="true"><use href="#ig-home"/></svg><span>Home</span></a>
-  <a href="#detay" data-section="detay"><svg class="ig-icon" aria-hidden="true"><use href="#ig-scissors"/></svg><span>Detail</span></a>
-  <a href="#randevu" data-section="randevu"><svg class="ig-icon" aria-hidden="true"><use href="#ig-calendar"/></svg><span>Book</span></a>
+  <a href="#hizmetler" data-section="hizmetler"><svg class="ig-icon" aria-hidden="true"><use href="#ig-scissors"/></svg><span>Services</span></a>
   <a href="#ayna" data-section="ayna"><svg class="ig-icon" aria-hidden="true"><use href="#ig-mirror"/></svg><span>Mirror</span></a>
   <a href="#salon" data-section="salon"><svg class="ig-icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Location</span></a>
+  <a href="#randevu" data-section="randevu"><svg class="ig-icon" aria-hidden="true"><use href="#ig-calendar"/></svg><span>Book</span></a>
 </nav>
 <dialog class="ig-booking-sheet" id="ig-booking-sheet" aria-labelledby="ig-booking-title" aria-describedby="ig-booking-lead">
   <div class="ig-sheet-body">

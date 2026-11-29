@@ -1,18 +1,19 @@
 /* The photographs remain visible when scripting or motion is disabled. */
 .scroll-scene {
   --scene-view: 100vh;
-  --scene-travel: clamp(480px, 106vh, 1120px);
+  --scene-travel: clamp(640px, 160vh, 1650px);
   --scene-gutter: clamp(1.3rem, 6vw, 7.5rem);
   --scene-foot-base: calc(var(--ig-tab-space, 0px) + clamp(.8rem, 2.5vh, 2rem));
   --scene-copy-base: calc(var(--scene-foot-base) + clamp(4.5rem, 9vh, 7rem));
   --scene-rule-y: 39%;
+  --scissors-width: clamp(80px, 8.4vw, 154px);
   background: #20231d;
   color: #fbf5e6;
   position: relative;
   scroll-margin-top: 0;
 }
-@supports (height: 100dvh) {
-  .scroll-scene { --scene-view: 100dvh; --scene-travel: clamp(480px, 106svh, 1120px); }
+@supports (height: 100svh) {
+  .scroll-scene { --scene-view: 100svh; --scene-travel: clamp(640px, 160svh, 1650px); }
 }
 .scroll-scene .scene-stage {
   position: relative;
@@ -30,7 +31,6 @@
   pointer-events: none;
 }
 .scene-photo { display: block; object-fit: cover; object-position: 50% 40%; }
-.scroll-scene[data-scene="detail"] .scene-photo { object-position: 54% 17%; }
 .scene-stage::after {
   z-index: 2;
   content: "";
@@ -122,12 +122,13 @@
     background: rgb(26 29 24 / .75);
     -webkit-backdrop-filter: grayscale(1) blur(5px);
     backdrop-filter: grayscale(1) blur(5px);
-    clip-path: inset(0 0 0 var(--cut-edge));
-  }
-  .has-scroll-scenes [data-scene="detail"] .scene-veil {
-    background: rgb(211 204 182 / .40);
-    -webkit-backdrop-filter: grayscale(1) blur(14px);
-    backdrop-filter: grayscale(1) blur(14px);
+    /* The little cut in the veil follows the tips of the moving blades. */
+    clip-path: polygon(
+      var(--cut-edge) 0, 100% 0, 100% 100%, var(--cut-edge) 100%,
+      var(--cut-edge) calc(var(--scene-rule-y) + 6px),
+      min(100%, calc(var(--cut-edge) + clamp(32px, 3.5vw, 64px))) var(--scene-rule-y),
+      var(--cut-edge) calc(var(--scene-rule-y) - 6px)
+    );
   }
   .has-scroll-scenes .scene-line {
     display: block;
@@ -145,7 +146,7 @@
     display: block;
     position: absolute;
     z-index: 5;
-    width: clamp(80px, 8.4vw, 154px);
+    width: var(--scissors-width);
     top: var(--scene-rule-y);
     left: calc(var(--cut-edge) + var(--scissor-exit));
     transform: translate(-48%, -50%);
@@ -170,7 +171,6 @@
     --scene-rule-y: 36%;
   }
   .scene-photo { object-position: 52% 42%; }
-  .scroll-scene[data-scene="detail"] .scene-photo { object-position: 46% 26%; }
   .scene-stage::after {
     background: linear-gradient(0deg, rgb(9 11 10 / .9), rgb(9 11 10 / .72) 23%, rgb(10 13 10 / .20) 54%, transparent 78%),
                 linear-gradient(90deg, rgb(12 15 12 / .24), transparent 75%);
