@@ -2,13 +2,13 @@
   --mirror-view: 100vh;
   --mirror-roof: var(--ig-header-space, 82px);
   --mirror-floor: var(--ig-tab-space, 0px);
-  --mirror-travel: clamp(400px, 100vh, 1080px);
+  --mirror-travel: clamp(368px, 92vh, 993.6px);
   --mirror-width: min(82vw, 480px, calc((var(--mirror-view) - var(--mirror-roof) - var(--mirror-floor) - 84px) * .62069));
   position: relative;
   background: #22241f;
 }
 @supports (height: 100svh) {
-  .mirror-track { --mirror-view: 100svh; --mirror-travel: clamp(400px, 100svh, 1080px) }
+  .mirror-track { --mirror-view: 100svh; --mirror-travel: clamp(368px, 92svh, 993.6px) }
 }
 #ayna.mirror-track { scroll-margin-top: 0 }
 .mirror-sticky { display: grid; place-items: center; padding: 20px 0 }
@@ -26,7 +26,7 @@
 .mirror-track .fx-mirror h3 { bottom: 2% }
 
 @media (min-height: 320px) and (prefers-reduced-motion: no-preference) {
-  .has-scroll-scenes .mirror-track { height: calc(var(--mirror-view) + var(--mirror-travel)) }
+  .has-scroll-scenes .mirror-track { height: calc(var(--mirror-view) + var(--mirror-travel) * var(--mirror-travel-scale, 1)) }
   .has-scroll-scenes .mirror-track[data-reveal-compact] { height: var(--mirror-view) }
   .has-scroll-scenes .mirror-sticky {
     position: sticky;
