@@ -5,7 +5,7 @@
 .ig-header {position:relative;z-index:25;background:var(--ig-ink);color:var(--ig-paper);border-bottom:1px solid #ffffff24}
 .ig-header-inner {box-sizing:border-box;width:min(100%,1536px);padding-inline:clamp(1.25rem,4vw,4rem);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(.6rem,1.15vw,1.4rem);min-height:82px}
 .ig-header a,.ig-tabs a,.ig-booking-sheet a {text-decoration:none}
-.ig-header button,.ig-booking-sheet button {font:inherit}
+.ig-booking-sheet button {font:inherit}
 .ig-brand {display:inline-flex;align-items:center;gap:12px;min-height:48px;color:var(--ig-paper);flex-shrink:0}
 .ig-sigil {display:block;position:relative;width:43px;height:40px;color:#e8e4d7;line-height:1;font-family:Georgia,'Times New Roman',serif;isolation:isolate}
 .ig-sigil i,.ig-sigil b {position:absolute;display:block;font-weight:400;font-style:normal;line-height:1}
@@ -30,8 +30,8 @@
 .ig-header-book {flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:10px;color:var(--ig-paper);border:1px solid #c4bbab86;min-height:44px;padding:0 1.18rem;border-radius:3px;font-size:.9rem;font-weight:550;letter-spacing:.02em;transition:background-color .16s,color .16s,transform .16s}
 .ig-header-book .ig-icon {width:17px;height:17px}
 .ig-header-book:hover {color:#191916;background:var(--ig-paper);border-color:var(--ig-paper)}
-.ig-header-book:active,.ig-menu-button:active,.ig-sheet-link:active {transform:scale(.98)}
-.ig-menu-button,.ig-mobile-menu,.ig-tabs {display:none}
+.ig-header-book:active,.ig-sheet-link:active {transform:scale(.98)}
+.ig-tabs {display:none}
 .ig-booking-sheet,.ig-booking-sheet *,.ig-tabs,.ig-tabs * {box-sizing:border-box}
 .ig-booking-sheet {position:fixed;inset:0;margin:auto;padding:0;max-width:min(450px,calc(100% - 2rem));width:100%;max-height:calc(100dvh - 2rem);color:#282821;background:#f1ede4;border:1px solid #ded8cc;border-radius:5px;box-shadow:0 26px 90px #0005;overscroll-behavior:contain;overflow-y:auto}
 .ig-booking-sheet:modal {display:block}
@@ -54,14 +54,13 @@
 .ig-sheet-link.ig-sheet-primary {color:#fff9ee;background:#9c3026;border-color:#9c3026}
 .ig-sheet-link.ig-sheet-primary small {color:#fae8df}
 .ig-sheet-link.ig-sheet-primary:hover {background:#85271f}
-.ig-header [hidden],.ig-sheet-actions [hidden] {display:none!important}
+.ig-sheet-actions [hidden] {display:none!important}
 .ig-header :focus-visible,.ig-tabs :focus-visible,.ig-booking-sheet :focus-visible {outline:2px solid #df9a76;outline-offset:3px}
 html.ig-sheet-open {overflow:hidden}
 @keyframes ig-sheet-in {from {transform:translateY(12px);opacity:.6} to {transform:translateY(0);opacity:1}}
 @keyframes ig-shade-in {from {opacity:0} to {opacity:1}}
 @media(max-width:1023px) {
   .ig-header-inner {display:flex;justify-content:space-between;padding-inline:clamp(18px,5.1vw,38px);min-height:66px;gap:.5rem}
-  .ig-header-tools {gap:clamp(.3rem,1vw,.8rem)}
   .ig-brand {gap:10px}
   .ig-sigil {width:35px;height:35px}
   .ig-sigil i {font-size:37px;top:-4px}
@@ -70,16 +69,6 @@ html.ig-sheet-open {overflow:hidden}
   .ig-wordmark strong {font-size:.83rem;letter-spacing:.13em}
   .ig-wordmark small {font-size:.59rem}
   .ig-header-book,.ig-desktop-nav {display:none}
-  .ig-menu-button {display:flex;align-items:center;justify-content:center;gap:.62rem;min-height:44px;padding:0 0 0 9px;color:var(--ig-paper);border:0;background:transparent;cursor:pointer}
-  .ig-menu-button > span:first-child {font-size:.84rem;font-weight:500}
-  .ig-menu-lines {position:relative;display:block;width:21px;height:12px}
-  .ig-menu-lines::after,.ig-menu-lines::before {content:"";position:absolute;right:0;height:1px;background:currentColor;transition:transform .18s ease-out,width .18s ease-out}
-  .ig-menu-lines::before {width:21px;top:2px}
-  .ig-menu-lines::after {width:15px;bottom:2px}
-  .ig-menu-button[aria-expanded="true"] .ig-menu-lines::before {transform:translateY(3.5px) rotate(45deg)}
-  .ig-menu-button[aria-expanded="true"] .ig-menu-lines::after {width:21px;transform:translateY(-3.5px) rotate(-45deg)}
-  .ig-mobile-menu {display:grid;max-height:calc(100dvh - var(--ig-header-space) - var(--ig-tab-space));overflow:auto;position:absolute;top:100%;left:0;right:0;padding:3px max(1.25rem,5vw) 12px;background:#20211e;border-bottom:1px solid #55554b;box-shadow:0 16px 26px -14px #111b}
-  .ig-mobile-menu a {display:flex;align-items:center;min-height:47px;color:var(--ig-paper);border-top:1px solid #ffffff21;font-size:1rem}
   .ig-tabs {
     z-index:30;position:fixed;inset:auto 0 0;display:grid;
     grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;
@@ -113,7 +102,6 @@ html.ig-sheet-open {overflow:hidden}
   .ig-tabs a .ig-icon {width:17px;height:17px}
   .ig-tabs .ig-call .ig-action-icon {width:34px;height:34px}
   .ig-tabs .ig-call .ig-icon {width:19px;height:19px}
-  .ig-mobile-menu {max-height:60dvh;overflow:auto}
 }
 @media(prefers-reduced-motion:reduce) {
   .ig-booking-sheet[open],.ig-booking-sheet::backdrop {animation:none}
@@ -146,12 +134,10 @@ html.ig-sheet-open {overflow:hidden}
 .ig-language [aria-current] {color:#fff5e6}
 .ig-language [aria-current]::after {content:"";position:absolute;width:14px;height:2px;bottom:6px;background:#d57864}
 @media(max-width:1023px) {
-  .ig-language {gap:0;margin-right:4px;padding:0}
-  .ig-language a,.ig-language span {min-width:36px;min-height:44px}
+  .ig-language {gap:0;padding:0}
+  .ig-language a,.ig-language span {min-width:44px}
 }
 @media(max-width:355px) {
-  .ig-language {margin-right:0}
-  .ig-language a,.ig-language span {min-width:30px}
   .ig-header-inner {gap:3px;padding-inline:12px}
 }
 

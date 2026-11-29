@@ -1,15 +1,10 @@
 (() => {
-  const header = document.getElementById('site-header');
-  const toggle = header?.querySelector('.ig-menu-button');
-  const menu = document.getElementById('ig-mobile-menu');
   const dialog = document.getElementById('ig-booking-sheet');
-  if (!header || !dialog || !menu || !toggle) return;
+  if (!dialog) return;
 
   const english = document.documentElement.lang.startsWith('en');
   const locale = english ? 'en-GB' : 'tr-TR';
   const text = english ? {
-    menuOpen: 'Open menu',
-    menuClose: 'Close menu',
     general: 'General appointment',
     greeting: 'Hello, I’d like to book an appointment at İsmail Gül Saloon.',
     service: 'Service: ',
@@ -17,8 +12,6 @@
     closing: 'Could you let me know your available times and the price?',
     closedSunday: 'The salon is closed on Sundays. Please choose another day.'
   } : {
-    menuOpen: 'Menüyü aç',
-    menuClose: 'Menüyü kapat',
     general: 'Genel randevu',
     greeting: 'Merhaba, İsmail Gül Saloon’dan randevu almak istiyorum.',
     service: 'Hizmet: ',
@@ -27,7 +20,6 @@
     closedSunday: 'Salon pazar günleri kapalı. Lütfen başka bir gün seç.'
   };
 
-  const desktop = window.matchMedia('(min-width: 1024px)');
   const picker = dialog.querySelector('#ig-service');
   const dateField = dialog.querySelector('#ig-preferred-date');
   const whatsapp = dialog.querySelector('[data-request-whatsapp]');
@@ -37,13 +29,6 @@
   let lastTrigger = null;
   let selectedSection = '';
   let frame = 0;
-
-  function setMenu(open, restoreFocus = false) {
-    menu.hidden = !open;
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? text.menuClose : text.menuOpen);
-    if (restoreFocus) toggle.focus({preventScroll:true});
-  }
 
   function updateActiveSection() {
     frame = 0;
@@ -106,7 +91,6 @@
   function openBooking(trigger) {
     if (dialog.open || typeof dialog.showModal !== 'function') return false;
     lastTrigger = trigger;
-    setMenu(false);
     setService(trigger);
     dateField.min = salonToday();
     dateField.value = '';
@@ -124,21 +108,9 @@
     const element = event.target instanceof Element ? event.target : null;
     if (!element) return;
     const trigger = element.closest('[data-booking]');
-    if (trigger && plainActivation(event) && openBooking(trigger)) {
-      event.preventDefault();
-      return;
-    }
-    if (element.closest('.ig-menu-button')) {
-      setMenu(menu.hidden);
-      return;
-    }
-    if (!menu.hidden && (element.closest('a') || !header.contains(element))) setMenu(false);
+    if (trigger && plainActivation(event) && openBooking(trigger)) event.preventDefault();
   });
 
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !menu.hidden && !dialog.open) setMenu(false,true);
-  });
-  desktop.addEventListener('change', () => setMenu(false));
   dialog.querySelector('.ig-sheet-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
