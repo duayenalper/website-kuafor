@@ -29,8 +29,9 @@
 
   const hero = document.querySelector('[data-scene="cut"]');
   const mirror = document.querySelector('.mirror-track');
+  const cut = {key: 'cut', track: hero, stage: hero?.querySelector('.scene-stage'), start: 0, end: 1, render: paintCut};
   const scenes = [
-    {key: 'cut', track: hero, stage: hero?.querySelector('.scene-stage'), start: 0, end: .88, render: paintCut},
+    cut,
     {key: 'mirror', track: mirror, stage: mirror?.querySelector('.mirror-sticky'), start: 0, end: .92, render: paintMirror}
   ].filter(scene => scene.stage);
   const glass = mirror?.querySelector('.mirror-glass');
@@ -43,7 +44,7 @@
     const exit = Math.max(0, (scene.progress - .92) / .08);
     const aperture = (1 - Math.cos(scene.progress * Math.PI * 12)) / 2;
     style.setProperty('--cut-edge', (34 + 66 * wipe).toFixed(3) + '%');
-    style.setProperty('--scissor-exit', (exit * 101).toFixed(2) + 'px');
+    style.setProperty('--scissor-exit', (.48 * exit).toFixed(4));
     style.setProperty('--guide-alpha', Math.min(1, (1 - scene.progress) / .18).toFixed(3));
     style.setProperty('--snip-angle', (3 - 20.4 * aperture).toFixed(2) + 'deg');
   }
@@ -127,18 +128,34 @@
       // Also finish on reaching the end after entering an unseen scene from below.
       const next = Math.max(scene.progress + forward / span, (position - start) / span);
       setProgress(scene, next >= 1 - .25 / span ? 1 : next);
-      if (scene.progress === 1) remember();
+      if (scene.progress === 1) {
+        if (scene === cut) {
+          // Retracing a partly opened cut can finish it early. Remove only the
+          // unused distance below the pinned viewport, leaving scrollY intact.
+          if (position < travel - 1) hero.style.setProperty('--cut-travel-scale', String(position / travel));
+        } else {
+          remember();
+        }
+      }
     }
 
-    // Retain the brief first-view hold. On release (or reversal) the spent track
-    // becomes an ordinary single-screen photo with its visual position intact.
+    // The opening exits through native sticky positioning while momentum is active.
     for (const scene of scenes) {
-      if (scene.progress !== 1 || scene.track.hasAttribute('data-reveal-compact')) continue;
+      if (scene === cut || scene.progress !== 1 || scene.track.hasAttribute('data-reveal-compact')) continue;
       if (delta < 0 || scene.track.getBoundingClientRect().bottom <= scene.stage.offsetHeight + 1) {
         compact(scene, true);
       }
     }
+    // Older browsers without scrollend can also reclaim the track at the page top.
+    if (delta < 0 && window.scrollY <= 0) settleCut();
     previousY = window.scrollY;
+  }
+
+  function settleCut() {
+    if (cut.progress !== 1 || hero.hasAttribute('data-reveal-compact')) return;
+    compact(cut, window.scrollY > 0);
+    previousY = window.scrollY;
+    remember();
   }
 
   function resumeMirror() {
@@ -175,6 +192,7 @@
   document.documentElement.classList.add('fx-controls-ready');
   restore(false);
   window.addEventListener('scroll', schedulePaint, {passive: true});
+  document.addEventListener('scrollend', settleCut);
   window.addEventListener('resize', schedulePaint, {passive: true});
   window.addEventListener('pageshow', event => { if (event.persisted) restore(true); });
   window.addEventListener('pagehide', remember);

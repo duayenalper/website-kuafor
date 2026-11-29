@@ -1,7 +1,7 @@
 /* The photographs remain visible when scripting or motion is disabled. */
 .scroll-scene {
   --scene-view: 100vh;
-  --scene-travel: clamp(640px, 160vh, 1650px);
+  --scene-travel: clamp(563px, 140.8vh, 1452px);
   --scene-gutter: clamp(1.3rem, 6vw, 7.5rem);
   --scene-foot-base: calc(var(--ig-tab-space, 0px) + clamp(.8rem, 2.5vh, 2rem));
   --scene-copy-base: calc(var(--scene-foot-base) + clamp(4.5rem, 9vh, 7rem));
@@ -13,7 +13,7 @@
   scroll-margin-top: 0;
 }
 @supports (height: 100svh) {
-  .scroll-scene { --scene-view: 100svh; --scene-travel: clamp(640px, 160svh, 1650px); }
+  .scroll-scene { --scene-view: 100svh; --scene-travel: clamp(563px, 140.8svh, 1452px); }
 }
 .scroll-scene .scene-stage {
   position: relative;
@@ -101,13 +101,13 @@
 
 /* Native scrolling provides the pin, track and release. No touch or wheel events are captured. */
 @media (min-height: 320px) and (prefers-reduced-motion: no-preference) {
-  .has-scroll-scenes .scroll-scene { height: calc(var(--scene-view) + var(--scene-travel)); }
+  .has-scroll-scenes .scroll-scene { height: calc(var(--scene-view) + var(--scene-travel) * var(--cut-travel-scale, 1)); }
   .has-scroll-scenes .scene-stage {
     position: sticky;
     top: 0;
     --cut-edge: 34%;
     --snip-angle: 3deg;
-    --scissor-exit: 0px;
+    --scissor-exit: 0;
     --guide-alpha: 1;
   }
   .has-scroll-scenes .scene-veil {
@@ -142,7 +142,7 @@
     z-index: 5;
     width: var(--scissors-width);
     top: var(--scene-rule-y);
-    left: calc(var(--cut-edge) + var(--scissor-exit));
+    left: calc(var(--cut-edge) + var(--scissors-width) * var(--scissor-exit));
     transform: translate(-48%, -50%);
     color: #fff4d7;
     filter: drop-shadow(0 1px 3px rgb(15 14 12 / .9));
@@ -155,7 +155,7 @@
   }
   .scene-scissors .fx-blade-top { transform: rotate(var(--snip-angle)); }
   .scene-scissors .fx-blade-bottom { transform: rotate(calc(-1 * var(--snip-angle))); }
-  .has-scroll-scenes .scene-foot { display: block; }
+  .has-scroll-scenes .scene-foot { display: block; opacity: var(--guide-alpha); }
   .has-scroll-scenes [data-reveal-finished] :is(.scene-foot, .scene-veil, .scene-line, .scene-scissors) { display: none; }
   .has-scroll-scenes .scroll-scene[data-reveal-compact] { height: var(--scene-view); }
 }
