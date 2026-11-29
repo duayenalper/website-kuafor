@@ -32,8 +32,8 @@
   const dateField = dialog.querySelector('#ig-preferred-date');
   const whatsapp = dialog.querySelector('[data-request-whatsapp]');
   const baseUrl = whatsapp.getAttribute('href');
-  const sections = ['baslangic','hizmetler','ayna','salon'].map(id => document.getElementById(id)).filter(Boolean);
-  const navLinks = document.querySelectorAll('.ig-desktop-nav [data-section], .ig-tabs [data-section]');
+  const sections = ['baslangic', 'detay', 'randevu', 'ayna', 'salon'].map(id => document.getElementById(id)).filter(Boolean);
+  const navLinks = document.querySelectorAll('.ig-header [data-section], .ig-tabs [data-section]');
   let lastTrigger = null;
   let selectedSection = '';
   let frame = 0;

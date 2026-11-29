@@ -1,0 +1,202 @@
+/* The photographs remain visible when scripting or motion is disabled. */
+.scroll-scene {
+  --scene-view: 100vh;
+  --scene-travel: clamp(480px, 106vh, 1120px);
+  --scene-gutter: clamp(1.3rem, 6vw, 7.5rem);
+  --scene-foot-base: calc(var(--ig-tab-space, 0px) + clamp(.8rem, 2.5vh, 2rem));
+  --scene-copy-base: calc(var(--scene-foot-base) + clamp(4.5rem, 9vh, 7rem));
+  --scene-rule-y: 39%;
+  background: #20231d;
+  color: #fbf5e6;
+  position: relative;
+  scroll-margin-top: 0;
+}
+@supports (height: 100dvh) {
+  .scroll-scene { --scene-view: 100dvh; --scene-travel: clamp(480px, 106svh, 1120px); }
+}
+.scroll-scene .scene-stage {
+  position: relative;
+  isolation: isolate;
+  min-height: 350px;
+  height: var(--scene-view);
+  overflow: hidden;
+  background: #20231d;
+}
+.scene-photo, .scene-veil, .scene-stage::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.scene-photo { display: block; object-fit: cover; object-position: 50% 40%; }
+.scroll-scene[data-scene="detail"] .scene-photo { object-position: 54% 17%; }
+.scene-stage::after {
+  z-index: 2;
+  content: "";
+  background:
+    linear-gradient(0deg, rgb(10 12 10 / .82), transparent 33%),
+    linear-gradient(90deg, rgb(13 16 13 / .77), rgb(15 18 14 / .26) 43%, transparent 69%);
+}
+.scene-veil, .scene-line, .scene-scissors { display: none; }
+.scene-copy {
+  position: absolute;
+  z-index: 4;
+  left: var(--scene-gutter);
+  right: var(--scene-gutter);
+  bottom: var(--scene-copy-base);
+  max-width: 58rem;
+  pointer-events: none;
+}
+.scene-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin: 0 0 clamp(.85rem, 2.3vh, 1.7rem);
+  font: 600 clamp(.72rem, .86vw, .84rem)/1.35 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: #f7ebd6;
+}
+.scene-eyebrow::before {
+  content: "";
+  flex: none;
+  width: 2rem;
+  height: 2px;
+  background: #e38066;
+}
+.scene-copy :is(h1,h2) {
+  font: 400 clamp(5.6rem, min(10.1vw, 16.8vh), 10.8rem)/.83 var(--display);
+  letter-spacing: -.045em;
+  color: #fff8e9;
+  text-shadow: 0 2px 17px rgb(15 14 12 / .17);
+}
+.scene-copy em { font-weight: 400; }
+.scene-description {
+  margin: clamp(.9rem, 2.4vh, 1.7rem) 0 0;
+  max-width: 38ch;
+  color: #f2ecdf;
+  font: 400 clamp(.97rem, 1.17vw, 1.18rem)/1.48 var(--sans);
+  text-wrap: pretty;
+}
+.scene-foot {
+  position: absolute;
+  z-index: 5;
+  left: var(--scene-gutter);
+  right: var(--scene-gutter);
+  bottom: var(--scene-foot-base);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .7rem;
+  border-top: 1px solid rgb(243 231 207 / .36);
+  color: #fff6e6;
+  padding-top: .18rem;
+}
+.scene-skip, .scene-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 44px;
+  font: 500 .82rem/1.2 var(--sans);
+}
+.scene-skip { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.scene-skip:hover { text-decoration-color: #edaa92; }
+.scene-hint { display: none; }
+.scene-hint::before { content: "↓"; font-size: 1.08rem; color: #e5b69c; }
+
+/* Native scrolling provides the pin, track and release. No touch or wheel events are captured. */
+@media (min-height: 320px) and (prefers-reduced-motion: no-preference) {
+  .has-scroll-scenes .scroll-scene { height: calc(var(--scene-view) + var(--scene-travel)); }
+  .has-scroll-scenes .scene-stage {
+    position: sticky;
+    top: 0;
+    --cut-edge: 34%;
+    --snip-angle: 3deg;
+    --scissor-exit: 0px;
+    --guide-alpha: 1;
+  }
+  .has-scroll-scenes .scene-veil {
+    display: block;
+    z-index: 1;
+    background: rgb(26 29 24 / .75);
+    -webkit-backdrop-filter: grayscale(1) blur(5px);
+    backdrop-filter: grayscale(1) blur(5px);
+    clip-path: inset(0 0 0 var(--cut-edge));
+  }
+  .has-scroll-scenes [data-scene="detail"] .scene-veil {
+    background: rgb(211 204 182 / .40);
+    -webkit-backdrop-filter: grayscale(1) blur(14px);
+    backdrop-filter: grayscale(1) blur(14px);
+  }
+  .has-scroll-scenes .scene-line {
+    display: block;
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    right: 0;
+    top: var(--scene-rule-y);
+    height: 1px;
+    background: rgb(252 242 217 / .65);
+    opacity: var(--guide-alpha);
+    pointer-events: none;
+  }
+  .has-scroll-scenes .scene-scissors {
+    display: block;
+    position: absolute;
+    z-index: 5;
+    width: clamp(80px, 8.4vw, 154px);
+    top: var(--scene-rule-y);
+    left: calc(var(--cut-edge) + var(--scissor-exit));
+    transform: translate(-48%, -50%);
+    color: #fff4d7;
+    filter: drop-shadow(0 1px 3px rgb(15 14 12 / .9));
+    pointer-events: none;
+  }
+  .scene-scissors svg { display: block; width: 100%; overflow: visible; }
+  .scene-scissors :is(.fx-blade-top,.fx-blade-bottom) {
+    transform-box: view-box;
+    transform-origin: 48px 27px;
+  }
+  .scene-scissors .fx-blade-top { transform: rotate(var(--snip-angle)); }
+  .scene-scissors .fx-blade-bottom { transform: rotate(calc(-1 * var(--snip-angle))); }
+  .has-scroll-scenes .scene-hint { display: inline-flex; }
+  .has-scroll-scenes .scene-foot { justify-content: space-between; }
+}
+@media (max-width:760px) {
+  .scroll-scene {
+    --scene-gutter: clamp(1.25rem, 5.6vw, 2.3rem);
+    --scene-copy-base: calc(var(--scene-foot-base) + clamp(4.25rem, 8vh, 5.8rem));
+    --scene-rule-y: 36%;
+  }
+  .scene-photo { object-position: 52% 42%; }
+  .scroll-scene[data-scene="detail"] .scene-photo { object-position: 46% 26%; }
+  .scene-stage::after {
+    background: linear-gradient(0deg, rgb(9 11 10 / .9), rgb(9 11 10 / .72) 23%, rgb(10 13 10 / .20) 54%, transparent 78%),
+                linear-gradient(90deg, rgb(12 15 12 / .24), transparent 75%);
+  }
+  .scene-copy :is(h1,h2) { font-size: clamp(4.1rem, min(17vw, 13vh), 7.8rem); line-height: .86; }
+  .scene-description { max-width: 32ch; font-size: 1rem; }
+  .scene-eyebrow { margin-bottom: .85rem; }
+  .scene-skip, .scene-hint { font-size: .77rem; }
+}
+@media (max-height:550px) {
+  .scroll-scene { --scene-copy-base: calc(var(--scene-foot-base) + 3.5rem); --scene-rule-y: 39%; }
+  .scene-copy :is(h1,h2) { font-size: clamp(3.45rem, min(10vw, 14vh), 6.3rem); }
+  .scene-description { margin-top: .65rem; max-width: 46ch; font-size: .9rem; }
+  .scene-eyebrow { margin-bottom: .65rem; }
+}
+@media (min-height:320px) and (max-height:430px) {
+  .scroll-scene {
+    --scene-foot-base: calc(var(--ig-tab-space, 0px) + .18rem);
+    --scene-copy-base: calc(var(--scene-foot-base) + 2.8rem);
+    --scene-rule-y: 40%;
+  }
+  .scroll-scene .scene-stage { min-height: 0; }
+  .scene-copy :is(h1,h2) { font-size: clamp(2.55rem, 12vh, 3.25rem); }
+  .scene-description { font-size: .84rem; line-height: 1.35; margin-top: .46rem; }
+  .scene-eyebrow { margin-bottom: .4rem; font-size: .7rem; }
+}
+@media (max-height:319px) {
+  .scroll-scene .scene-stage { min-height: 390px; }
+}

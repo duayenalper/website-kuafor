@@ -1,104 +1,93 @@
 (() => {
-  const panels = Array.from(document.querySelectorAll('[data-fx]'));
-  if (!panels.length) return;
-
-  const text = document.documentElement.lang.startsWith('en') ? {
-    showCut: 'Reveal the cut',
-    resetCut: 'Hide the cut',
-    sharpen: 'Bring into focus',
-    blur: 'Blur the image',
-    revealed: value => value + '% of the photograph revealed',
-    inFocus: value => value + '% of the image in focus'
-  } : {
-    showCut: 'Kesimi göster',
-    resetCut: 'Çizgiyi geri al',
-    sharpen: 'Netleştir',
-    blur: 'Bulanıklaştır',
-    revealed: value => 'Fotoğrafın yüzde ' + value + ' kadarı açık',
-    inFocus: value => 'Görüntünün yüzde ' + value + ' kadarı net'
-  };
-
+  const scenes = [...document.querySelectorAll('[data-scene]')].map(section => ({
+    section,
+    stage: section.querySelector('.scene-stage'),
+    lastProgress: null
+  })).filter(scene => scene.stage);
+  const mirror = document.querySelector('[data-fx="mirror"]');
+  const range = mirror?.querySelector('.fx-range');
+  const mirrorButton = mirror?.querySelector('[data-fx-switch]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const animated = new Set();
-  const visible = new Set();
-  const promote = new Map();
+  const english = document.documentElement.lang.startsWith('en');
+  let mirrorIsManual = false;
+  let lastMirrorValue = null;
   let frame = 0;
 
-  function paintScrollEffects() {
+  function clamp(value) {
+    return Math.max(0, Math.min(1, value));
+  }
+
+  function paintScene(scene) {
+    const bounds = scene.section.getBoundingClientRect();
+    const travel = bounds.height - scene.stage.offsetHeight;
+    if (travel < 1) return;
+    // The last 12% of the sticky track holds the fully revealed photograph.
+    const progress = clamp(-bounds.top / (travel * .88));
+    if (progress === scene.lastProgress) return;
+    scene.lastProgress = progress;
+    const wipe = clamp(progress / .92);
+    const exit = clamp((progress - .92) / .08);
+    const aperture = (1 - Math.cos(progress * Math.PI * 12)) / 2;
+    const style = scene.stage.style;
+    style.setProperty('--cut-edge', (34 + 66 * wipe).toFixed(3) + '%');
+    style.setProperty('--scissor-exit', (exit * 101).toFixed(2) + 'px');
+    style.setProperty('--guide-alpha', (1 - clamp((progress - .82) / .18)).toFixed(3));
+    style.setProperty('--snip-angle', (3 - 20.4 * aperture).toFixed(2) + 'deg');
+  }
+
+  function updateMirror(value) {
+    if (!range || !mirrorButton || value === lastMirrorValue) return;
+    lastMirrorValue = value;
+    range.value = value;
+    range.setAttribute('aria-valuetext', english
+      ? value + '% of the image in focus'
+      : 'Görüntünün yüzde ' + value + ' kadarı net');
+    mirror.style.setProperty('--fx-split', value + '%');
+    mirrorButton.textContent = value >= 100
+      ? (english ? 'Blur the image' : 'Bulanıklaştır')
+      : (english ? 'Bring into focus' : 'Netleştir');
+  }
+
+  function paint() {
     frame = 0;
-    if (reducedMotion.matches) return;
+    if (!reducedMotion.matches) scenes.forEach(paintScene);
+    if (!mirror || mirrorIsManual || reducedMotion.matches) return;
+    const bounds = mirror.getBoundingClientRect();
     const viewport = document.documentElement.clientHeight;
-    for (const panel of visible) {
-      if (!animated.has(panel)) continue;
-      const bounds = panel.getBoundingClientRect();
-      const travel = viewport * .67 + Math.min(bounds.height, viewport) * .61;
-      const distance = viewport * .84 - bounds.top;
-      const fraction = Math.max(0, Math.min(1, distance / travel));
-      promote.get(panel)(Math.round(12 + 88 * fraction));
-    }
+    if (bounds.top > viewport || bounds.bottom < 0) return;
+    const travel = .67 * viewport + .61 * Math.min(bounds.height, viewport);
+    updateMirror(Math.round(12 + 88 * clamp((.84 * viewport - bounds.top) / travel)));
   }
 
-  function queuePainting() {
-    if (!frame && visible.size && !reducedMotion.matches) frame = requestAnimationFrame(paintScrollEffects);
+  function schedulePaint() {
+    if (!frame) frame = window.requestAnimationFrame(paint);
   }
 
-  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) visible.add(entry.target);
-      else visible.delete(entry.target);
-    }
-    queuePainting();
-  }, { rootMargin: '12% 0px' }) : null;
+  function applyPreferences() {
+    document.documentElement.classList.toggle('has-scroll-scenes', scenes.length > 0 && !reducedMotion.matches);
+    scenes.forEach(scene => { scene.lastProgress = null; });
+    if (!mirrorIsManual) updateMirror(reducedMotion.matches ? 100 : 52);
+    paint();
+  }
 
-  for (const panel of panels) {
-    const range = panel.querySelector('.fx-range');
-    const button = panel.querySelector('[data-fx-switch]');
-    if (!range || !button) continue;
-    const kind = panel.dataset.fx;
-    const reveal = kind === 'cut' ? text.showCut : text.sharpen;
-    const conceal = kind === 'cut' ? text.resetCut : text.blur;
-
-    function update(value) {
-      panel.style.setProperty('--fx-split', value + '%');
-      if (kind === 'cut') panel.style.setProperty('--fx-snip', (Math.sin(value * .15) * 6).toFixed(2) + 'deg');
-      range.value = String(value);
-      range.setAttribute('aria-valuetext', kind === 'cut' ? text.revealed(value) : text.inFocus(value));
-      button.textContent = value >= 99 ? conceal : reveal;
-    }
-
-    function claimControl() {
-      animated.delete(panel);
-      visible.delete(panel);
-      observer?.unobserve(panel);
-    }
-
-    range.addEventListener('focus', claimControl);
-    range.addEventListener('pointerdown', claimControl);
+  if (range && mirrorButton) {
+    const claimMirror = () => { mirrorIsManual = true; };
+    range.addEventListener('focus', claimMirror);
+    range.addEventListener('pointerdown', claimMirror);
     range.addEventListener('input', () => {
-      claimControl();
-      update(Number(range.value));
+      claimMirror();
+      updateMirror(Number(range.value));
     });
-    button.addEventListener('click', () => {
-      claimControl();
-      update(Number(range.value) >= 99 ? 0 : 100);
+    mirrorButton.addEventListener('click', () => {
+      claimMirror();
+      updateMirror(Number(range.value) >= 100 ? 0 : 100);
     });
-    promote.set(panel, update);
-    update(reducedMotion.matches ? 100 : Number(range.value));
-    if (kind !== 'precision' && observer) {
-      animated.add(panel);
-      observer.observe(panel);
-    }
   }
 
-  window.addEventListener('scroll', queuePainting, { passive: true });
-  window.addEventListener('resize', queuePainting, { passive: true });
-  const motionPreferenceChanged = () => {
-    if (reducedMotion.matches) {
-      for (const panel of animated) promote.get(panel)(100);
-    } else {
-      queuePainting();
-    }
-  };
-  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', motionPreferenceChanged);
-  else if (reducedMotion.addListener) reducedMotion.addListener(motionPreferenceChanged);
+  applyPreferences();
+  window.addEventListener('scroll', schedulePaint, { passive: true });
+  window.addEventListener('resize', schedulePaint, { passive: true });
+  window.addEventListener('pageshow', schedulePaint);
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', applyPreferences);
+  else reducedMotion.addListener(applyPreferences);
 })();

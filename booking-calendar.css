@@ -1,14 +1,33 @@
-.ig-booking-sheet .ig-calendar-entry {width:100%;justify-content:center;margin:0 0 1rem;padding:.75rem 1rem;border:1px solid #322f29;border-radius:3px;background:#302f28;color:#fffaf4;cursor:pointer;font-weight:600}
-.ig-booking-sheet .ig-calendar-entry:hover {background:#47463d}
-.ig-booking-sheet .ig-calendar-entry[hidden],.ig-booking-sheet .ig-calendar-panel[hidden],.ig-booking-sheet.ig-calendar-open .ig-sheet-fields[hidden],.ig-booking-sheet.ig-calendar-open .ig-sheet-actions[hidden] {display:none}
-.ig-booking-sheet.ig-calendar-open {max-width:min(760px,calc(100% - 2rem))}
-.ig-calendar-tools {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;margin:0 0 .85rem}
-.ig-calendar-back,.ig-calendar-external {display:inline-flex;align-items:center;min-height:44px;font-size:.92rem;line-height:1.3;color:#38392f}
-.ig-booking-sheet .ig-calendar-back {padding:.3rem .7rem;border:1px solid #aaa99e;border-radius:3px;background:transparent;cursor:pointer}
-.ig-booking-sheet .ig-calendar-external {text-decoration:underline;text-underline-offset:.2em}
-.ig-calendar-frame {display:block;width:100%;height:clamp(370px,61dvh,670px);border:1px solid #d5d1c7;border-radius:4px;background:#fff}
+.appointment {color:#282a23;background:#f1ede3;border-block:1px solid #dad3c6;scroll-margin-top:76px}
+.appointment .ig-frame {max-width:1400px;padding-block:clamp(58px,8vw,120px)}
+.appointment-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"intro services";gap:clamp(36px,8vw,130px);align-items:start}
+.appointment-intro {grid-area:intro}
+.appointment-intro h2 {font:400 clamp(4.25rem,8.1vw,8.25rem)/.88 var(--display);letter-spacing:-.045em;margin:22px 0 27px}
+.appointment-intro h2 em {display:block;font-weight:400;color:#913e30}
+.appointment-intro .appointment-copy {max-width:40ch;color:#515248;text-wrap:pretty;margin:0 0 16px}
+.appointment-call {display:inline-flex;align-items:center;gap:9px;min-height:44px;color:#393a33;font-size:.93rem;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.appointment-call .icon {width:16px;height:16px}
+.appointment-services {grid-area:services;scroll-margin-top:90px}
+.appointment-services h3,.appointment-schedule h3 {font:400 clamp(2.1rem,3vw,3.2rem)/1.07 var(--display);letter-spacing:-.025em;margin:0 0 15px}
+.appointment-service {display:flex;align-items:center;gap:clamp(12px,2vw,22px);min-height:86px;border-top:1px solid #bfb8a9;text-decoration:none;color:inherit;padding:11px 3px 11px 0}
+.appointment-service:last-child {border-bottom:1px solid #bfb8a9}
+.appointment-service img {display:block;flex:none;width:clamp(54px,6vw,78px);height:clamp(56px,5.8vw,69px);object-fit:cover;object-position:50% 34%;filter:saturate(.75)}
+.appointment-service span {font:400 clamp(1.55rem,2.6vw,2.4rem)/1.05 var(--display);letter-spacing:-.02em}
+.appointment-service::after {content:'↗';font-size:1.1rem;color:#794033;margin-left:auto}
+.appointment-service:hover span,.appointment-service:focus-visible span {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.appointment-layout.has-schedule {grid-template-columns:minmax(230px,.49fr) minmax(0,1fr);grid-template-areas:"intro schedule" "services schedule";gap:28px clamp(32px,5vw,80px);align-content:start}
+.appointment-schedule:not([hidden]) {grid-area:schedule;padding:20px clamp(12px,2vw,28px);border:1px solid #c8c1b3;background:#faf8f2}
+.appointment-schedule-head {display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.appointment-schedule-head a {font-weight:600;font-size:.95rem;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.appointment-schedule h3 {margin:0}
+.appointment-calendar {display:block;width:100%;height:clamp(540px,73svh,820px);margin-top:12px;border:0;border-radius:3px;background:white}
+.appointment-schedule[hidden] {display:none}
 @media(max-width:760px) {
-  .ig-booking-sheet.ig-calendar-open {width:100%;max-width:none}
-  .ig-calendar-open .ig-sheet-body {padding-left:12px;padding-right:12px}
-  .ig-calendar-frame {height:clamp(350px,55dvh,590px)}
+  .appointment .ig-frame {padding-block:50px}
+  .appointment-layout {grid-template-columns:1fr;grid-template-areas:"intro" "services";gap:30px}
+  .appointment-intro h2 {font-size:clamp(3.7rem,15vw,6rem);margin:16px 0 18px}
+  .appointment-intro .appointment-copy {margin-bottom:6px}
+  .appointment-service {min-height:72px}
+  .appointment-layout.has-schedule {grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "schedule" "services";gap:30px}
+  .appointment-calendar {height:clamp(510px,78svh,700px)}
 }
