@@ -1,30 +1,26 @@
 (() => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const english = document.documentElement.lang.startsWith('en');
   const storageKey = 'ismail-gul.saloon.scroll-reveals.v1';
   let previousY = window.scrollY;
   let frame = 0;
   let followingAnchor = Boolean(window.location.hash);
 
-  // The cut-detail comparison is independent of the two scroll reveals.
-  const comparison = document.querySelector('[data-fx="precision"]');
-  const range = comparison?.querySelector('.fx-range');
-  const button = comparison?.querySelector('[data-fx-switch]');
-  if (range && button) {
-    function setValue(value) {
-      range.value = String(value);
-      range.setAttribute('aria-valuetext', english
-        ? value + '% of the image in focus'
-        : 'Görüntünün yüzde ' + value + ' kadarı net');
-      comparison.style.setProperty('--fx-split', value + '%');
-      comparison.toggleAttribute('data-edge', value === 0 || value === 100);
-      button.textContent = value >= 100
-        ? (english ? 'Blur the image' : 'Bulanıklaştır')
-        : (english ? 'Bring into focus' : 'Netleştir');
-    }
-    range.addEventListener('input', () => setValue(Number(range.value)));
-    button.addEventListener('click', () => setValue(Number(range.value) >= 100 ? 0 : 100));
-    setValue(reducedMotion.matches ? 100 : Number(range.value));
+  const detailPhoto = document.querySelector('#detay .fx-compare');
+  let detailProgress = 0;
+
+  function paintDetail(value) {
+    detailProgress = value;
+    detailPhoto?.style.setProperty('--fx-split', (100 * value).toFixed(2) + '%');
+  }
+
+  function advanceDetail(delta) {
+    if (!detailPhoto || detailProgress === 1 || delta <= 0 || followingAnchor) return;
+    const {top, height} = detailPhoto.getBoundingClientRect();
+    const viewport = document.documentElement.clientHeight;
+    // Count downward travel while the photo is in view, including entry from a deep link.
+    const distance = Math.min(top + delta, viewport * .78) - Math.max(top, -height);
+    const travel = Math.min(height * .85, viewport * .45);
+    if (distance > 0 && travel > 0) paintDetail(Math.min(1, detailProgress + distance / travel));
   }
 
   const hero = document.querySelector('[data-scene="cut"]');
@@ -60,6 +56,7 @@
     try {
       // A page restored from the back/forward cache must never overwrite newer progress.
       const values = readProgress();
+      values.detail = Math.max(values.detail || 0, detailProgress);
       scenes.forEach(scene => { values[scene.key] = Math.max(values[scene.key] || 0, scene.progress); });
       sessionStorage.setItem(storageKey, JSON.stringify(values));
     } catch { /* In restricted storage mode, keep progress for this page visit. */ }
@@ -89,13 +86,17 @@
     }
   }
 
+  function restoredProgress(current, saved) {
+    const valid = typeof saved === 'number' && saved >= 0 && saved <= 1 ? saved : 0;
+    return reducedMotion.matches ? 1 : Math.max(current || 0, valid);
+  }
+
   function restore(preservePosition) {
     document.documentElement.classList.toggle('has-scroll-scenes', !reducedMotion.matches);
     const values = readProgress();
+    paintDetail(restoredProgress(detailProgress, values.detail));
     for (const scene of scenes) {
-      const saved = values[scene.key];
-      const valid = typeof saved === 'number' && saved >= 0 && saved <= 1 ? saved : 0;
-      setProgress(scene, reducedMotion.matches ? 1 : Math.max(scene.progress || 0, valid));
+      setProgress(scene, restoredProgress(scene.progress, values[scene.key]));
       if (scene.progress === 1 && !scene.track.hasAttribute('data-reveal-compact')) {
         compact(scene, preservePosition);
       }
@@ -108,6 +109,7 @@
     const delta = window.scrollY - previousY;
     previousY = window.scrollY;
     if (reducedMotion.matches) return;
+    advanceDetail(delta);
 
     for (const scene of scenes) {
       if (scene.progress === 1 || delta <= 0) continue;
@@ -159,7 +161,7 @@
     remember();
   }
 
-  function resumeMirror() {
+  function resumeReveals() {
     if (!followingAnchor) return;
     flushPaint();
     followingAnchor = false;
@@ -169,8 +171,7 @@
     if (!frame) frame = window.requestAnimationFrame(paint);
   }
 
-  // A smooth jump to the address passes through the mirror over several frames.
-  // Only a reader's own scrolling should spend its one-time reveal.
+  // Anchor navigation can pass through both photos. Resume their reveals on user input.
   document.addEventListener('click', event => {
     const link = event.target.closest?.('a[href^="#"]');
     if (link && !link.hasAttribute('data-booking') && !event.defaultPrevented &&
@@ -179,14 +180,13 @@
     }
   });
   window.addEventListener('hashchange', () => { followingAnchor = true; });
-  window.addEventListener('wheel', resumeMirror, {passive: true});
-  window.addEventListener('touchmove', resumeMirror, {passive: true});
-  window.addEventListener('pointerdown', resumeMirror, {passive: true});
+  window.addEventListener('wheel', resumeReveals, {passive: true});
+  window.addEventListener('touchmove', resumeReveals, {passive: true});
+  window.addEventListener('pointerdown', resumeReveals, {passive: true});
   window.addEventListener('keydown', event => {
-    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) resumeMirror();
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) resumeReveals();
   });
 
-  document.documentElement.classList.add('fx-controls-ready');
   restore(false);
   window.addEventListener('scroll', schedulePaint, {passive: true});
   document.addEventListener('scrollend', settleScenes);
