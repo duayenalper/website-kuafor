@@ -1,0 +1,14 @@
+.ig-booking-sheet .ig-calendar-entry {width:100%;justify-content:center;margin:0 0 1rem;padding:.75rem 1rem;border:1px solid #322f29;border-radius:3px;background:#302f28;color:#fffaf4;cursor:pointer;font-weight:600}
+.ig-booking-sheet .ig-calendar-entry:hover {background:#47463d}
+.ig-booking-sheet .ig-calendar-entry[hidden],.ig-booking-sheet .ig-calendar-panel[hidden],.ig-booking-sheet.ig-calendar-open .ig-sheet-fields[hidden],.ig-booking-sheet.ig-calendar-open .ig-sheet-actions[hidden] {display:none}
+.ig-booking-sheet.ig-calendar-open {max-width:min(760px,calc(100% - 2rem))}
+.ig-calendar-tools {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;margin:0 0 .85rem}
+.ig-calendar-back,.ig-calendar-external {display:inline-flex;align-items:center;min-height:44px;font-size:.92rem;line-height:1.3;color:#38392f}
+.ig-booking-sheet .ig-calendar-back {padding:.3rem .7rem;border:1px solid #aaa99e;border-radius:3px;background:transparent;cursor:pointer}
+.ig-booking-sheet .ig-calendar-external {text-decoration:underline;text-underline-offset:.2em}
+.ig-calendar-frame {display:block;width:100%;height:clamp(370px,61dvh,670px);border:1px solid #d5d1c7;border-radius:4px;background:#fff}
+@media(max-width:760px) {
+  .ig-booking-sheet.ig-calendar-open {width:100%;max-width:none}
+  .ig-calendar-open .ig-sheet-body {padding-left:12px;padding-right:12px}
+  .ig-calendar-frame {height:clamp(350px,55dvh,590px)}
+}
