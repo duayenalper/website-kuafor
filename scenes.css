@@ -85,24 +85,18 @@
   left: var(--scene-gutter);
   right: var(--scene-gutter);
   bottom: var(--scene-foot-base);
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: .7rem;
+  display: none;
   border-top: 1px solid rgb(243 231 207 / .36);
   color: #fff6e6;
   padding-top: .18rem;
 }
-.scene-skip, .scene-hint {
+.scene-hint {
   display: inline-flex;
   align-items: center;
   gap: .6rem;
   min-height: 44px;
   font: 500 .82rem/1.2 var(--sans);
 }
-.scene-skip { text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.scene-skip:hover { text-decoration-color: #edaa92; }
-.scene-hint { display: none; }
 .scene-hint::before { content: "↓"; font-size: 1.08rem; color: #e5b69c; }
 
 /* Native scrolling provides the pin, track and release. No touch or wheel events are captured. */
@@ -161,8 +155,9 @@
   }
   .scene-scissors .fx-blade-top { transform: rotate(var(--snip-angle)); }
   .scene-scissors .fx-blade-bottom { transform: rotate(calc(-1 * var(--snip-angle))); }
-  .has-scroll-scenes .scene-hint { display: inline-flex; }
-  .has-scroll-scenes .scene-foot { justify-content: space-between; }
+  .has-scroll-scenes .scene-foot { display: block; }
+  .has-scroll-scenes [data-reveal-finished] :is(.scene-foot, .scene-veil, .scene-line, .scene-scissors) { display: none; }
+  .has-scroll-scenes .scroll-scene[data-reveal-compact] { height: var(--scene-view); }
 }
 @media (max-width:760px) {
   .scroll-scene {
@@ -178,7 +173,7 @@
   .scene-copy :is(h1,h2) { font-size: clamp(4.1rem, min(17vw, 13vh), 7.8rem); line-height: .86; }
   .scene-description { max-width: 32ch; font-size: 1rem; }
   .scene-eyebrow { margin-bottom: .85rem; }
-  .scene-skip, .scene-hint { font-size: .77rem; }
+  .scene-hint { font-size: .77rem; }
 }
 @media (max-height:550px) {
   .scroll-scene { --scene-copy-base: calc(var(--scene-foot-base) + 3.5rem); --scene-rule-y: 39%; }

@@ -5,6 +5,7 @@
   --mirror-floor: var(--ig-tab-space, 0px);
   --mirror-travel: clamp(400px, 100vh, 1080px);
   --mirror-ratio: .62;
+  --mirror-curve: 50% 50% 0 0 / 31% 31% 0 0;
   --mirror-arch-width: min(82vw, 480px, calc((var(--mirror-view) - var(--mirror-roof) - var(--mirror-floor) - 108px) * var(--mirror-ratio)));
   background: #22241f;
   position: relative;
@@ -27,17 +28,36 @@
   margin-inline: auto;
 }
 .mirror-track .fx-mirror-layout { flex: none; padding: 12px 0 0 }
-.mirror-track .fx-arch { width: var(--mirror-arch-width); max-width: 100%; aspect-ratio: var(--mirror-ratio); border-radius: 50% 50% 0 0 / 31% 31% 0 0 }
+/* Both reveal layers share the same source window inside the photographed mirror. */
+.mirror-track .fx-arch {
+  width: var(--mirror-arch-width);
+  max-width: 100%;
+  aspect-ratio: var(--mirror-ratio);
+  border-radius: var(--mirror-curve);
+  clip-path: inset(0 round var(--mirror-curve));
+  overflow: hidden;
+}
+.mirror-track .fx-arch .fx-photo-wrap {
+  inset: 0;
+  overflow: hidden;
+}
+.mirror-track .fx-arch img {
+  position: absolute;
+  width: 240%;
+  height: auto;
+  max-width: none;
+  aspect-ratio: 1400 / 1404;
+  left: -124.2%;
+  top: -2.5%;
+}
+.mirror-track .fx-arch .fx-soft { filter: none }
+.mirror-track .fx-arch .fx-soft img { filter: grayscale(1) blur(8px) brightness(.7) }
 .mirror-track .fx-mirror h3 { bottom: 2% }
-.mirror-track .fx-caption { margin-top: 9px }
-.mirror-track .mirror-gesture-ready { touch-action: pan-y pinch-zoom; cursor: ew-resize; user-select: none; -webkit-user-select: none }
-.mirror-track .mirror-gesture-ready .fx-range { pointer-events: none }
-.mirror-track .fx-mirror[data-edge] .fx-divider { visibility: hidden }
 html:not(.fx-controls-ready) .mirror-track .fx-layer { clip-path: none }
-html:not(.fx-controls-ready) .mirror-track :is(.fx-divider,.fx-range,.fx-caption) { display: none }
 
 @media (min-height: 320px) and (prefers-reduced-motion: no-preference) {
   .has-scroll-scenes .mirror-track { height: calc(var(--mirror-view) + var(--mirror-travel)) }
+  .has-scroll-scenes .mirror-track[data-reveal-compact] { height: var(--mirror-view) }
   .has-scroll-scenes .mirror-sticky {
     position: sticky;
     top: 0;
@@ -50,11 +70,9 @@ html:not(.fx-controls-ready) .mirror-track :is(.fx-divider,.fx-range,.fx-caption
   .mirror-track { --mirror-roof: var(--ig-header-space, 66px); --mirror-floor: var(--ig-tab-space, calc(60px + env(safe-area-inset-bottom, 0px))) }
 }
 @media (min-height: 320px) and (max-height: 510px) {
-  .mirror-track { --mirror-ratio: .78 }
-  .mirror-track .fx-arch { border-radius: 50% 50% 0 0 / 39% 39% 0 0 }
+  .mirror-track { --mirror-ratio: .78; --mirror-curve: 50% 50% 0 0 / 39% 39% 0 0 }
   .mirror-track .fx-mirror h3 { font-size: clamp(2.2rem, 9vh, 3.2rem) }
   .mirror-track .fx-mirror-layout { padding-top: 4px }
-  .mirror-track .fx-caption { margin-top: 3px }
 }
 @media (max-height: 319px), (prefers-reduced-motion: reduce) {
   .mirror-track { --mirror-arch-width: min(76vw, 400px) }

@@ -1,156 +1,149 @@
 (() => {
-  const hero = document.querySelector('[data-scene="cut"]');
-  const stage = hero?.querySelector('.scene-stage');
-  const mirrorTrack = document.querySelector('.mirror-track');
-  const mirrorStage = mirrorTrack?.querySelector('.mirror-sticky');
-  const mirrorHint = mirrorTrack?.querySelector('#fx-mirror-help');
-  const originalHint = mirrorHint?.textContent;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const english = document.documentElement.lang.startsWith('en');
-  let previousHeroProgress = null;
-  let previousMirrorPosition = null;
+  const storageKey = 'ismail-gul.saloon.scroll-reveals.v1';
+  let previousY = window.scrollY;
   let frame = 0;
 
-  function clamp(value) {
-    return Math.max(0, Math.min(1, value));
-  }
-
-  function bindMirrorGestures(arch, range, setValue) {
-    // The native range remains available to keyboard and assistive technology.
-    // Handle a horizontal scrub on the arch without capturing vertical touch pans.
-    if (!('PointerEvent' in window)) return;
-    arch.classList.add('mirror-gesture-ready');
-    let drag = null;
-    function setFromPoint(x) {
-      const rect = arch.getBoundingClientRect();
-      if (rect.width) setValue(Math.round(100 * clamp((x - rect.left) / rect.width)));
-    }
-    arch.addEventListener('pointerdown', event => {
-      if (!event.isPrimary || event.button !== 0) return;
-      drag = {id: event.pointerId, x: event.clientX, y: event.clientY, scrubbing: false};
-      if (event.pointerType === 'mouse') {
-        range.focus({preventScroll: true});
-        drag.scrubbing = true;
-        arch.setPointerCapture(event.pointerId);
-        setFromPoint(event.clientX);
-      }
-    });
-    arch.addEventListener('pointermove', event => {
-      if (!drag || event.pointerId !== drag.id) return;
-      if (!drag.scrubbing) {
-        const dx = Math.abs(event.clientX - drag.x);
-        const dy = Math.abs(event.clientY - drag.y);
-        if (Math.max(dx, dy) < 7) return;
-        if (dy >= dx) {
-          drag = null;
-          return;
-        }
-        drag.scrubbing = true;
-        arch.setPointerCapture(event.pointerId);
-      }
-      setFromPoint(event.clientX);
-    });
-    arch.addEventListener('pointerup', event => {
-      if (drag && event.pointerId === drag.id) {
-        setFromPoint(event.clientX);
-        drag = null;
-      }
-    });
-    arch.addEventListener('pointercancel', () => { drag = null; });
-    arch.addEventListener('lostpointercapture', () => { drag = null; });
-  }
-
-  function setupComparison(panel) {
-    const range = panel?.querySelector('.fx-range');
-    const button = panel?.querySelector('[data-fx-switch]');
-    if (!range || !button) return null;
-
+  // The cut-detail comparison is independent of the two scroll reveals.
+  const comparison = document.querySelector('[data-fx="precision"]');
+  const range = comparison?.querySelector('.fx-range');
+  const button = comparison?.querySelector('[data-fx-switch]');
+  if (range && button) {
     function setValue(value) {
       range.value = String(value);
       range.setAttribute('aria-valuetext', english
         ? value + '% of the image in focus'
         : 'Görüntünün yüzde ' + value + ' kadarı net');
-      panel.style.setProperty('--fx-split', value + '%');
-      panel.toggleAttribute('data-edge', value === 0 || value === 100);
+      comparison.style.setProperty('--fx-split', value + '%');
+      comparison.toggleAttribute('data-edge', value === 0 || value === 100);
       button.textContent = value >= 100
         ? (english ? 'Blur the image' : 'Bulanıklaştır')
         : (english ? 'Bring into focus' : 'Netleştir');
     }
-
     range.addEventListener('input', () => setValue(Number(range.value)));
     button.addEventListener('click', () => setValue(Number(range.value) >= 100 ? 0 : 100));
-    const arch = panel.querySelector('.fx-arch');
-    if (arch) bindMirrorGestures(arch, range, setValue);
     setValue(reducedMotion.matches ? 100 : Number(range.value));
-    return setValue;
   }
 
-  setupComparison(document.querySelector('[data-fx="precision"]'));
-  const setMirror = setupComparison(mirrorTrack?.querySelector('[data-fx="mirror"]'));
+  const hero = document.querySelector('[data-scene="cut"]');
+  const mirror = document.querySelector('.mirror-track');
+  const scenes = [
+    {key: 'cut', track: hero, stage: hero?.querySelector('.scene-stage'), start: 0, end: .88, render: paintCut},
+    {key: 'mirror', track: mirror, stage: mirror?.querySelector('.mirror-sticky'), start: .03, end: .89, render: paintMirror}
+  ].filter(scene => scene.stage);
+  const reflection = mirror?.querySelector('[data-fx="mirror"]');
 
-  function paintHero() {
-    if (!stage) return;
-    const bounds = hero.getBoundingClientRect();
-    const travel = bounds.height - stage.offsetHeight;
-    if (travel < 1) return;
-    // Hold the fully revealed image on screen for the final part of the sticky track.
-    const progress = clamp(-bounds.top / (travel * .88));
-    if (progress === previousHeroProgress) return;
-    previousHeroProgress = progress;
-    const wipe = clamp(progress / .92);
-    const exit = clamp((progress - .92) / .08);
-    const aperture = (1 - Math.cos(progress * Math.PI * 12)) / 2;
-    stage.style.setProperty('--cut-edge', (34 + 66 * wipe).toFixed(3) + '%');
-    stage.style.setProperty('--scissor-exit', (exit * 101).toFixed(2) + 'px');
-    stage.style.setProperty('--guide-alpha', (1 - clamp((progress - .82) / .18)).toFixed(3));
-    stage.style.setProperty('--snip-angle', (3 - 20.4 * aperture).toFixed(2) + 'deg');
+  function paintCut(scene) {
+    const {style} = scene.stage;
+    const wipe = Math.min(1, scene.progress / .92);
+    const exit = Math.max(0, (scene.progress - .92) / .08);
+    const aperture = (1 - Math.cos(scene.progress * Math.PI * 12)) / 2;
+    style.setProperty('--cut-edge', (34 + 66 * wipe).toFixed(3) + '%');
+    style.setProperty('--scissor-exit', (exit * 101).toFixed(2) + 'px');
+    style.setProperty('--guide-alpha', Math.min(1, (1 - scene.progress) / .18).toFixed(3));
+    style.setProperty('--snip-angle', (3 - 20.4 * aperture).toFixed(2) + 'deg');
   }
 
-  function updateHint(pinned) {
-    if (!mirrorHint) return;
-    const hint = pinned ? (english ? 'Scroll down to reveal the reflection.' : 'Aynayı açmak için aşağı kaydır.') : originalHint;
-    if (mirrorHint.textContent !== hint) mirrorHint.textContent = hint;
+  function paintMirror(scene) {
+    reflection?.style.setProperty('--fx-split', (scene.progress * 100).toFixed(2) + '%');
   }
 
-  function paintMirror() {
-    if (!setMirror || !mirrorStage) return;
-    const bounds = mirrorTrack.getBoundingClientRect();
-    const travel = bounds.height - mirrorStage.offsetHeight;
-    updateHint(travel >= 1);
-    const position = travel < 1 ? 100 : Math.round(100 * clamp((-bounds.top / travel - .03) / .86));
-    // Preserve direct slider/button changes while stationary. The next scroll
-    // position along the reveal takes over, in either direction.
-    if (position === previousMirrorPosition) return;
-    previousMirrorPosition = position;
-    setMirror(position);
+  function remember() {
+    try {
+      // A page restored from the back/forward cache must never overwrite newer progress.
+      const values = readProgress();
+      scenes.forEach(scene => { values[scene.key] = Math.max(values[scene.key] || 0, scene.progress); });
+      sessionStorage.setItem(storageKey, JSON.stringify(values));
+    } catch { /* In restricted storage mode, keep progress for this page visit. */ }
+  }
+
+  function readProgress() {
+    try {
+      const values = JSON.parse(sessionStorage.getItem(storageKey));
+      return values && typeof values === 'object' ? values : {};
+    } catch { return {}; }
+  }
+
+  function setProgress(scene, value) {
+    if (scene.progress === value) return;
+    scene.progress = value;
+    scene.render(scene);
+    if (value === 1) scene.track.setAttribute('data-reveal-finished', '');
+  }
+
+  function compact(scene, preservePosition) {
+    const top = scene.stage.getBoundingClientRect().top;
+    scene.track.setAttribute('data-reveal-compact', '');
+    if (preservePosition && top <= 0) {
+      // Measure after layout so browsers that already anchored the content need no correction.
+      const shift = scene.stage.getBoundingClientRect().top - top;
+      if (Math.abs(shift) > 1) window.scrollBy({top: shift, behavior: 'instant'});
+    }
+  }
+
+  function restore(preservePosition) {
+    document.documentElement.classList.toggle('has-scroll-scenes', !reducedMotion.matches);
+    const values = readProgress();
+    for (const scene of scenes) {
+      const saved = values[scene.key];
+      const valid = typeof saved === 'number' && saved >= 0 && saved <= 1 ? saved : 0;
+      setProgress(scene, reducedMotion.matches ? 1 : Math.max(scene.progress || 0, valid));
+      if (scene.progress === 1 && !scene.track.hasAttribute('data-reveal-compact')) {
+        compact(scene, preservePosition);
+      }
+    }
+    previousY = window.scrollY;
   }
 
   function paint() {
     frame = 0;
+    const delta = window.scrollY - previousY;
+    previousY = window.scrollY;
     if (reducedMotion.matches) return;
-    paintHero();
-    paintMirror();
+
+    for (const scene of scenes) {
+      if (scene.progress === 1 || delta <= 0) continue;
+      const bounds = scene.track.getBoundingClientRect();
+      const travel = bounds.height - scene.stage.offsetHeight;
+      if (travel < 1) continue;
+      const position = -bounds.top;
+      const from = position - delta;
+      const start = travel * scene.start;
+      const end = travel * scene.end;
+      if (from <= start && bounds.bottom <= 0) continue; // An anchor jump skipped the entire scene.
+      if (from >= bounds.height || position <= start) continue;
+      const span = end - start;
+      const forward = Math.max(0, Math.min(position, end) - Math.max(from, start));
+      // Also finish on reaching the end after entering an unseen scene from below.
+      const next = Math.max(scene.progress + forward / span, (position - start) / span);
+      setProgress(scene, next >= 1 - .25 / span ? 1 : next);
+      if (scene.progress === 1) remember();
+    }
+
+    // Retain the brief first-view hold. On release (or reversal) the spent track
+    // becomes an ordinary single-screen photo with its visual position intact.
+    for (const scene of scenes) {
+      if (scene.progress !== 1 || scene.track.hasAttribute('data-reveal-compact')) continue;
+      if (delta < 0 || scene.track.getBoundingClientRect().bottom <= scene.stage.offsetHeight + 1) {
+        compact(scene, true);
+      }
+    }
+    previousY = window.scrollY;
   }
 
   function schedulePaint() {
     if (!frame) frame = window.requestAnimationFrame(paint);
   }
 
-  function applyPreferences() {
-    document.documentElement.classList.toggle('has-scroll-scenes', !!(stage || mirrorStage) && !reducedMotion.matches);
-    previousHeroProgress = previousMirrorPosition = null;
-    if (reducedMotion.matches && setMirror) {
-      setMirror(100);
-      updateHint(false);
-    }
-    paint();
-  }
-
   document.documentElement.classList.add('fx-controls-ready');
-  applyPreferences();
-  window.addEventListener('scroll', schedulePaint, { passive: true });
-  window.addEventListener('resize', schedulePaint, { passive: true });
-  window.addEventListener('pageshow', schedulePaint);
-  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', applyPreferences);
-  else reducedMotion.addListener(applyPreferences);
+  restore(false);
+  window.addEventListener('scroll', schedulePaint, {passive: true});
+  window.addEventListener('resize', schedulePaint, {passive: true});
+  window.addEventListener('pageshow', event => { if (event.persisted) restore(true); });
+  window.addEventListener('pagehide', remember);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) remember(); });
+  const motionChanged = () => restore(true);
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', motionChanged);
+  else reducedMotion.addListener(motionChanged);
 })();
