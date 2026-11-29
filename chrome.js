@@ -27,14 +27,13 @@
     closedSunday: 'Salon pazar günleri kapalı. Lütfen başka bir gün seç.'
   };
 
-  const desktop = window.matchMedia('(min-width: 761px)');
+  const desktop = window.matchMedia('(min-width: 1024px)');
   const picker = dialog.querySelector('#ig-service');
   const dateField = dialog.querySelector('#ig-preferred-date');
   const whatsapp = dialog.querySelector('[data-request-whatsapp]');
   const baseUrl = whatsapp.getAttribute('href');
   const navLinks = document.querySelectorAll('.ig-header [data-section], .ig-tabs [data-section]');
-  const destinations = new Set(Array.from(navLinks, link => link.dataset.section));
-  const sections = Array.from(document.querySelectorAll('main section[id]')).filter(section => destinations.has(section.id));
+  const sections = [...document.querySelectorAll('main > section[id]')];
   let lastTrigger = null;
   let selectedSection = '';
   let frame = 0;
@@ -49,14 +48,14 @@
   function updateActiveSection() {
     frame = 0;
     const threshold = innerHeight * .45;
-    let selected = sections[0]?.id;
-    sections.forEach(section => {
-      if (section.getBoundingClientRect().top <= threshold) selected = section.id;
-    });
+    let selected = sections.find(section => {
+      const bounds = section.getBoundingClientRect();
+      return bounds.top <= threshold && bounds.bottom > threshold;
+    })?.id || '';
     if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
       selected = sections[sections.length - 1]?.id;
     }
-    if (!selected || selected === selectedSection) return;
+    if (selected === selectedSection) return;
     selectedSection = selected;
     navLinks.forEach(link => {
       if (link.dataset.section === selected) link.setAttribute('aria-current','location');

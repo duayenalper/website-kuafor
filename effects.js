@@ -4,6 +4,7 @@
   const storageKey = 'ismail-gul.saloon.scroll-reveals.v1';
   let previousY = window.scrollY;
   let frame = 0;
+  let followingAnchor = Boolean(window.location.hash);
 
   // The cut-detail comparison is independent of the two scroll reveals.
   const comparison = document.querySelector('[data-fx="precision"]');
@@ -30,9 +31,11 @@
   const mirror = document.querySelector('.mirror-track');
   const scenes = [
     {key: 'cut', track: hero, stage: hero?.querySelector('.scene-stage'), start: 0, end: .88, render: paintCut},
-    {key: 'mirror', track: mirror, stage: mirror?.querySelector('.mirror-sticky'), start: .03, end: .89, render: paintMirror}
+    {key: 'mirror', track: mirror, stage: mirror?.querySelector('.mirror-sticky'), start: 0, end: .92, render: paintMirror}
   ].filter(scene => scene.stage);
-  const reflection = mirror?.querySelector('[data-fx="mirror"]');
+  const glass = mirror?.querySelector('.mirror-glass');
+  const opening = glass?.querySelector('[data-mirror-window]');
+  const edge = glass?.querySelector('[data-mirror-edge]');
 
   function paintCut(scene) {
     const {style} = scene.stage;
@@ -46,7 +49,11 @@
   }
 
   function paintMirror(scene) {
-    reflection?.style.setProperty('--fx-split', (scene.progress * 100).toFixed(2) + '%');
+    if (!opening || !edge) return;
+    const width = (scene.progress * glass.viewBox.baseVal.width).toFixed(2);
+    opening.setAttribute('width', width);
+    edge.setAttribute('transform', 'translate(' + width + ', 0)');
+    edge.setAttribute('opacity', scene.progress > 0 && scene.progress < 1 ? '.76' : '0');
   }
 
   function remember() {
@@ -104,6 +111,7 @@
 
     for (const scene of scenes) {
       if (scene.progress === 1 || delta <= 0) continue;
+      if (scene.track === mirror && followingAnchor) continue;
       const bounds = scene.track.getBoundingClientRect();
       const travel = bounds.height - scene.stage.offsetHeight;
       if (travel < 1) continue;
@@ -113,6 +121,7 @@
       const end = travel * scene.end;
       if (from <= start && bounds.bottom <= 0) continue; // An anchor jump skipped the entire scene.
       if (from >= bounds.height || position <= start) continue;
+      if (scene.track === mirror && from >= end) continue;
       const span = end - start;
       const forward = Math.max(0, Math.min(position, end) - Math.max(from, start));
       // Also finish on reaching the end after entering an unseen scene from below.
@@ -132,9 +141,36 @@
     previousY = window.scrollY;
   }
 
+  function resumeMirror() {
+    if (!followingAnchor) return;
+    // Consume the final native navigation frame before accepting a new gesture.
+    if (frame) {
+      window.cancelAnimationFrame(frame);
+      paint();
+    }
+    followingAnchor = false;
+  }
+
   function schedulePaint() {
     if (!frame) frame = window.requestAnimationFrame(paint);
   }
+
+  // A smooth jump to the address passes through the mirror over several frames.
+  // Only a reader's own scrolling should spend its one-time reveal.
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href^="#"]');
+    if (link && !link.hasAttribute('data-booking') && !event.defaultPrevented &&
+        event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      followingAnchor = true;
+    }
+  });
+  window.addEventListener('hashchange', () => { followingAnchor = true; });
+  window.addEventListener('wheel', resumeMirror, {passive: true});
+  window.addEventListener('touchmove', resumeMirror, {passive: true});
+  window.addEventListener('pointerdown', resumeMirror, {passive: true});
+  window.addEventListener('keydown', event => {
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) resumeMirror();
+  });
 
   document.documentElement.classList.add('fx-controls-ready');
   restore(false);

@@ -20,27 +20,23 @@ h1,h2,h3,p,dl,dd{margin:0}a{color:inherit}button,input,select{font:inherit}a,but
 .dash{display:inline-block;width:31px;height:2px;background:var(--red);flex:none}.hairline{height:11px;width:1px;background:#8f877d;margin-inline:2px}
 .hero-overline{color:#e6e0d5}.hero-overline .dash{background:#ee6954}.hero-copy h1{font-family:var(--display);font-size:clamp(6rem,8.25vw,9.3rem);line-height:.83;letter-spacing:-.042em;font-weight:400;margin:clamp(22px,2.25vw,34px) 0 22px}
 .hero-copy h1 em{color:#eb6651;font-weight:400;padding-inline-end:.13em}.hero-deck{color:#e2dfd5;font-size:clamp(1rem,1.14vw,1.14rem);line-height:1.55;max-width:360px;text-wrap:pretty}
-.hero-actions,.visit-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
 .ig-button{display:inline-flex;justify-content:center;align-items:center;gap:10px;border:1px solid transparent;border-radius:3px;text-decoration:none;font-size:.945rem;font-weight:600;padding:.77rem 1.32rem;min-height:48px;transition:background-color .2s,color .2s,transform .16s ease-out}.ig-button .icon{width:17px;height:17px}.ig-button:active,.series-title+button:active{transform:scale(.97)}
 .ig-button.solid{background:#c43e2f;border-color:#c43e2f;color:#fff9f1}.ig-button.solid:hover{background:#b03528}.ig-button.outline{border-color:#a8a89a85;background:rgb(18 20 18 / .32);color:#f8f2e5}.ig-button.outline:hover{background:rgb(250 242 224 / .12)}
 .hero-tail{position:absolute;left:var(--pad);right:var(--pad);bottom:17px;display:flex;align-items:center;justify-content:space-between;gap:18px}.downlink{display:inline-flex;align-items:center;gap:11px;color:#c5c6b7;font-size:.76rem;letter-spacing:.1em;text-decoration:none;text-transform:uppercase;min-height:44px}
 .scroll-mark{position:relative;display:block;width:10px;height:17px;border:1px solid currentColor;border-radius:8px}.scroll-mark::after{content:'';position:absolute;top:3px;left:3.5px;width:1px;height:4px;background:currentColor}
 .hero-series{display:flex;align-items:center;gap:4px;color:#f6efe1}.series-title{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;margin-right:9px}.hero-series button{display:inline-grid;place-items:center;background:transparent;color:#cccabe;border:0;border-bottom:1px solid #c7c6ba63;min-width:44px;min-height:44px;font-variant-numeric:tabular-nums;font-size:.82rem}.hero-series button[aria-pressed=true]{color:#fff;text-shadow:0 0 8px #000;border-bottom:2px solid #ed6952}
-.details-ribbon{background:#e9e3d7;border-bottom:1px solid #cfc7b8;color:#3b3c34}.ribbon-inner{display:flex;align-items:center;justify-content:space-between;min-height:53px;gap:10px}.ribbon-inner a{display:flex;align-items:center;gap:9px;text-decoration:none;font-size:.85rem;min-height:44px}.ribbon-inner span{font-variant-numeric:tabular-nums}.ribbon-inner .icon{width:16px;height:16px;color:#5c5b50}.ribbon-inner a:hover,.plain-link:hover,.text-action:hover,.visit-list a:hover{text-decoration:underline;text-underline-offset:4px}
+.details-ribbon{background:#e9e3d7;border-bottom:1px solid #cfc7b8;color:#3b3c34}.ribbon-inner{display:flex;align-items:center;justify-content:space-between;min-height:53px;gap:10px}.ribbon-inner a{display:flex;align-items:center;gap:9px;text-decoration:none;font-size:.85rem;min-height:44px}.ribbon-inner span{font-variant-numeric:tabular-nums}.ribbon-inner .icon{width:16px;height:16px;color:#5c5b50}.ribbon-inner a:hover,.plain-link:hover,.text-action:hover{text-decoration:underline;text-underline-offset:4px}
 .menu-section{background:var(--paper);padding:clamp(54px,5.5vw,89px) 0 clamp(60px,6.6vw,96px)}
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:clamp(24px,2.5vw,38px)}.section-head .eyeline,.visit-lead .eyeline{color:#6f4e45}
-.section-head h2,.visit-lead h2{font-family:var(--display);font-size:clamp(3.5rem,5.8vw,6.8rem);line-height:1;letter-spacing:-.036em;font-weight:400;margin-top:14px}.section-head h2 em,.visit-lead h2 em{color:#974a3a;font-weight:400}.section-head>p{max-width:320px;color:#525449;font-size:1rem;line-height:1.55;text-wrap:pretty}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:clamp(24px,2.5vw,38px)}.section-head .eyeline{color:#6f4e45}
+.section-head h2{font-family:var(--display);font-size:clamp(3.5rem,5.8vw,6.8rem);line-height:1;letter-spacing:-.036em;font-weight:400;margin-top:14px}.section-head h2 em{color:#974a3a;font-weight:400}.section-head>p{max-width:320px;color:#525449;font-size:1rem;line-height:1.55;text-wrap:pretty}
 .service-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.15vw,34px)}.photo-frame{aspect-ratio:1.64;background:#373a33;border-radius:2px;overflow:hidden;position:relative}
 .photo-frame img{height:100%;width:100%;object-fit:cover;object-position:50% 40%;display:block;filter:saturate(.55);transition:transform .4s ease,filter .3s ease}
 .service-card:hover img{transform:scale(1.026);filter:saturate(.9)}.service-card:nth-child(2) img{object-position:50% 45%}.service-card:nth-child(3) img{object-position:50% 40%}
 .card-text{padding-top:16px;border-bottom:1px solid #c8bfae;padding-bottom:10px}.card-text h3{font-family:var(--display);font-size:clamp(2rem,2.9vw,3.35rem);font-weight:400;line-height:1.02;letter-spacing:-.02em}.card-text p{margin:11px 0 7px;max-width:32ch;line-height:1.5;color:#5a5a4f}
 .text-action,.plain-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#83392e;font-size:.91rem;font-weight:600;text-decoration:underline;text-underline-offset:4px}.text-action:hover{color:#552b22}
-.salon-info{background:#e9e3d7;padding-block:clamp(55px,7vw,110px)}.visit-grid{display:grid;grid-template-columns:1fr .87fr;align-items:center;gap:clamp(34px,8vw,130px)}
-.visit-lead h2{font-size:clamp(4.15rem,6.7vw,8.4rem);line-height:.90}.visit-deck{max-width:36ch;color:#525449;line-height:1.6;margin-top:22px}
-.ig-button.inky{background:#252820;color:#f8f2e6}.ig-button.inky:hover{background:#393e31}.plain-link{color:#34362e}.visit-actions{gap:20px}
-.visit-list{border-top:1px solid #a7a495}.visit-list>div{display:grid;grid-template-columns:minmax(80px,26%) 1fr;gap:16px;padding:17px 0;border-bottom:1px solid #c9c1b0}.visit-list dt{color:#686a5e;font-size:.875rem}.visit-list dd{line-height:1.55}.visit-list dd span{display:inline-block;margin-left:7px;color:#5d6054}.visit-list dd .text-action{min-height:34px}.visit-list a{color:#292c24;text-underline-offset:4px}
 .ig-footer{background:#191c17;color:#ece7dc}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:106px}.footer-inner p{font:400 clamp(1.9rem,3.3vw,3.2rem)/1 var(--display);letter-spacing:-.025em}.footer-inner em{color:#d67661}.footer-inner span,.footer-inner>a{color:#c3c4b8;font-size:.875rem}.footer-inner>a{display:flex;align-items:center;min-height:44px;text-underline-offset:3px}
-@media(max-width:900px){.hero-copy{width:55%}.hero-inner{min-height:560px}.section-head{gap:24px}.visit-grid{grid-template-columns:1fr 1fr;gap:35px}.footer-inner span{max-width:21ch}}
+@media(max-width:900px){.hero-copy{width:55%}.hero-inner{min-height:560px}.section-head{gap:24px}.footer-inner span{max-width:21ch}}
 @media(max-width:640px){
  :root{--pad:clamp(1.15rem,5.3vw,1.65rem)}
  .hero-inner{min-height:clamp(535px,74svh,655px);padding:0 var(--pad) 73px;align-items:flex-end}
@@ -54,7 +50,121 @@ h1,h2,h3,p,dl,dd{margin:0}a{color:inherit}button,input,select{font:inherit}a,but
  .menu-section{padding:45px 0}.section-head{display:block;margin-bottom:23px}.section-head h2{font-size:clamp(3.25rem,12.5vw,4.6rem);margin-top:10px}.section-head>p{margin-top:12px}
  .service-cards{grid-template-columns:1fr;gap:0}.service-card{display:grid;grid-template-columns:clamp(99px,30vw,145px) minmax(0,1fr);align-items:center;gap:16px;padding:15px 0;border-top:1px solid #c8bfae}.service-card:last-child{border-bottom:1px solid #c8bfae}
  .photo-frame{aspect-ratio:.88}.card-text{padding:0;border:0}.card-text h3{font-size:clamp(1.75rem,7vw,2.65rem)}.card-text p{font-size:.94rem;line-height:1.38;margin:7px 0 0}.card-text .text-action{font-size:.86rem;min-height:40px}
- .visit-grid{display:block}.visit-list{margin-top:30px}.visit-list>div{gap:8px}.footer-inner{flex-wrap:wrap;gap:0 14px;min-height:116px;padding-block:20px}.footer-inner p{width:100%}.footer-inner span{max-width:unset}.footer-inner>a{margin-left:auto}
+ .footer-inner{flex-wrap:wrap;gap:0 14px;min-height:116px;padding-block:20px}.footer-inner p{width:100%}.footer-inner span{max-width:unset}.footer-inner>a{margin-left:auto}
 }
 @media(max-width:365px){.ribbon-inner a{font-size:.70rem}.hero-inner{min-height:520px}.card-text p{font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.service-card:hover img{transform:none}}
+
+/* The visit spread pairs a street address with the salon’s hours and contacts. */
+.salon-info {
+  background: var(--paper);
+  color: var(--ink);
+  padding-block: clamp(3.25rem, 7vw, 7rem);
+}
+.visit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.03fr) minmax(0, .97fr);
+  gap: clamp(3rem, 8vw, 8rem);
+  align-items: center;
+  max-width: 1336px;
+}
+.visit-lead .eyeline { color: #725046; }
+.visit-lead h2 {
+  margin: .95rem 0 1.35rem;
+  font: 400 clamp(3.4rem, 7.1vw, 6.6rem)/.96 var(--display);
+  letter-spacing: -.035em;
+}
+.visit-lead h2 em { display: block; color: #914e3e; font-weight: 400; }
+.visit-address {
+  font-style: normal;
+  font-size: clamp(1rem, 1.38vw, 1.16rem);
+  line-height: 1.55;
+  color: #47483f;
+}
+.visit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem clamp(1rem, 2.1vw, 1.75rem);
+  margin-top: 1.15rem;
+}
+.visit-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  gap: .5rem;
+  font-size: .94rem;
+  line-height: 1.35;
+  font-weight: 600;
+  text-decoration: none;
+}
+.visit-actions .icon { width: 1.06rem; height: 1.06rem; }
+.visit-route {
+  border-radius: 3px;
+  padding: .65rem 1rem;
+  background: #282b24;
+  color: #fbf4e6;
+}
+.visit-route:hover { background: #44483d; }
+.visit-tour { color: #674638; }
+.visit-tour:hover, .visit-tour:focus-visible { text-decoration: underline; text-underline-offset: .24em; }
+.visit-details {
+  display: grid;
+  gap: clamp(1.5rem, 2.8vw, 2.5rem);
+  padding-inline-start: clamp(1.75rem, 4.3vw, 4.5rem);
+  border-inline-start: 1px solid #c5bcab;
+}
+.visit-group h3 {
+  margin: 0 0 .6rem;
+  font: 400 clamp(1.8rem, 2.9vw, 2.65rem)/1.05 var(--display);
+  letter-spacing: -.025em;
+}
+.visit-hours, .visit-contacts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-block-start: 1px solid #8f8b7c;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.visit-hours > div, .visit-contacts a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: .85rem;
+  row-gap: .1rem;
+  line-height: 1.4;
+  padding-block: .57rem;
+}
+.visit-hours > div + div, .visit-contacts li + li { border-block-start: 1px solid #d5cec1; }
+.visit-hours dt, .visit-contacts span { color: #56574c; }
+.visit-hours dd, .visit-contacts strong { margin-inline-start: auto; text-align: end; }
+.visit-contacts a { min-height: 44px; align-content: center; text-decoration: none; }
+.visit-contacts strong { font-weight: 600; overflow-wrap: anywhere; }
+.visit-contacts a:hover strong, .visit-contacts a:focus-visible strong {
+  color: #884837;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+@media (max-width: 760px) {
+  .visit-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .visit-lead h2 { margin: .75rem 0 1.05rem; font-size: clamp(3.25rem, 12vw, 4.6rem); }
+  .visit-lead h2 em { display: inline; }
+  .visit-details { border: 0; padding: 0; gap: 1.5rem; }
+}
+@media (min-width: 640px) and (max-width: 760px) {
+  .visit-details { grid-template-columns: .94fr 1.06fr; }
+}
+@media (max-width: 640px) {
+  .ig-footer .footer-inner {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 1rem;
+    padding-block: 1.5rem 1rem;
+  }
+  .ig-footer .footer-inner p, .ig-footer .footer-inner span { grid-column: 1 / -1; }
+  .ig-footer .footer-inner span { margin-block: .4rem .8rem; }
+  .ig-footer .footer-inner > a { margin: 0; justify-self: start; }
+}
