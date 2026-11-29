@@ -30,8 +30,6 @@
     {key: 'mirror', track: mirror, stage: mirror?.querySelector('.mirror-sticky'), scale: '--mirror-travel-scale', render: paintMirror}
   ].filter(scene => scene.stage);
   const glass = mirror?.querySelector('.mirror-glass');
-  const opening = glass?.querySelector('[data-mirror-window]');
-  const edge = glass?.querySelector('[data-mirror-edge]');
 
   function paintCut(scene) {
     const {style} = scene.stage;
@@ -44,12 +42,10 @@
     style.setProperty('--snip-angle', (3 - 20.4 * aperture).toFixed(2) + 'deg');
   }
 
-  function paintMirror(scene) {
-    if (!opening || !edge) return;
-    const width = (scene.progress * glass.viewBox.baseVal.width).toFixed(2);
-    opening.setAttribute('width', width);
-    edge.setAttribute('transform', 'translate(' + width + ', 0)');
-    edge.setAttribute('opacity', scene.progress > 0 && scene.progress < 1 ? '.76' : '0');
+  function paintMirror(scene, scrolling) {
+    if (!glass) return;
+    glass.toggleAttribute('data-mirror-moving', scrolling);
+    glass.style.setProperty('--mirror-reveal', (scene.progress * 100).toFixed(3) + '%');
   }
 
   function remember() {
@@ -69,10 +65,10 @@
     } catch { return {}; }
   }
 
-  function setProgress(scene, value) {
+  function setProgress(scene, value, scrolling = false) {
     if (scene.progress === value) return;
     scene.progress = value;
-    scene.render(scene);
+    scene.render(scene, scrolling);
     if (value === 1) scene.track.setAttribute('data-reveal-finished', '');
   }
 
@@ -125,7 +121,7 @@
       const forward = Math.max(0, Math.min(position, travel) - Math.max(from, 0));
       // Also finish on reaching the end after entering an unseen scene from below.
       const next = Math.max(scene.progress + forward / travel, position / travel);
-      setProgress(scene, next >= 1 - .25 / travel ? 1 : next);
+      setProgress(scene, next >= 1 - .25 / travel ? 1 : next, true);
       if (scene.progress === 1 && position < travel - 1) {
         // A reversal can finish a reveal early. Trim only the remaining distance
         // below the pinned viewport, so the next scroll pixel moves the scene.
