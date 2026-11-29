@@ -1,4 +1,6 @@
-Fotoğraflar editoryal stil referanslarıdır. Salonun gerçek iç mekânına ait 360° tur Mekan360 üzerinden açılır.
+kesim-detayi-salon.webp ve ayna-salon.webp — “Milim milim işçilik” ve “Son bir bakış” bölümleri için paylaşılan salon fotoğrafları.
+
+Aşağıdaki Pexels fotoğrafları editoryal stil referanslarıdır. Salonun gerçek iç mekânına ait 360° tur Mekan360 üzerinden açılır.
 
 hero-mobile.webp, hero.webp — Bello Olamide — https://www.pexels.com/photo/side-view-of-a-man-on-black-background-10930061/
 cut.webp — Alex Urezkov — https://www.pexels.com/photo/a-man-having-a-haircut-9992816/
