@@ -3,6 +3,7 @@
   const storageKey = 'ismail-gul.saloon.scroll-reveals.v1';
   let previousY = window.scrollY;
   let frame = 0;
+
   let followingAnchor = Boolean(window.location.hash);
 
   const detailPhoto = document.querySelector('#detay .fx-compare');
@@ -13,10 +14,9 @@
     detailPhoto?.style.setProperty('--fx-split', (100 * value).toFixed(2) + '%');
   }
 
-  function advanceDetail(delta) {
+  function advanceDetail(delta, bounds, viewport) {
     if (!detailPhoto || detailProgress === 1 || delta <= 0 || followingAnchor) return;
-    const {top, height} = detailPhoto.getBoundingClientRect();
-    const viewport = document.documentElement.clientHeight;
+    const {top, height} = bounds;
     // Count downward travel while the photo is in view, including entry from a deep link.
     const distance = Math.min(top + delta, viewport * .78) - Math.max(top, -height);
     const travel = Math.min(height * .85, viewport * .45);
@@ -105,13 +105,16 @@
     const delta = window.scrollY - previousY;
     previousY = window.scrollY;
     if (reducedMotion.matches) return;
-    advanceDetail(delta);
+    // Gather geometry before changing CSS properties; avoid read/write interleaving.
+    const viewport = document.documentElement.clientHeight;
+    const detailBounds = delta > 0 && !followingAnchor && detailProgress < 1 && detailPhoto
+      ? detailPhoto.getBoundingClientRect() : null;
+    const active = delta > 0 ? scenes.filter(scene => scene.progress < 1 && !(scene.track === mirror && followingAnchor))
+      .map(scene => ({scene, bounds: scene.track.getBoundingClientRect(), stageHeight: scene.stage.offsetHeight})) : [];
+    if (detailBounds) advanceDetail(delta, detailBounds, viewport);
 
-    for (const scene of scenes) {
-      if (scene.progress === 1 || delta <= 0) continue;
-      if (scene.track === mirror && followingAnchor) continue;
-      const bounds = scene.track.getBoundingClientRect();
-      const travel = bounds.height - scene.stage.offsetHeight;
+    for (const {scene, bounds, stageHeight} of active) {
+      const travel = bounds.height - stageHeight;
       if (travel < 1) continue;
       const position = -bounds.top;
       const from = position - delta;
@@ -137,7 +140,7 @@
             scene.track.getBoundingClientRect().top >= 0) compact(scene, false);
       }
     }
-    previousY = window.scrollY;
+    // Keep the scroll position sampled at frame start; compaction resets it separately.
   }
 
   function flushPaint() {
@@ -194,3 +197,4 @@
   if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', motionChanged);
   else reducedMotion.addListener(motionChanged);
 })();
+
