@@ -1,4 +1,7 @@
 /* A full-screen editorial foyer, built from the salon's existing palette and type. */
+/* Only the two fixed Arabic/Persian labels use this license-preserving subset.
+   The complete Noto Arabic font remains available to every localized page/menu. */
+@font-face {font-family:"Noto Sans Arabic Foyer";src:url("assets/noto-sans-arabic-foyer.woff2") format("woff2");font-weight:400;font-display:swap;}
 html[data-welcome-start="redirect"] body { visibility:hidden; }
 html.ig-welcome-open { overflow:hidden; }
 .ig-welcome {
@@ -126,7 +129,7 @@ html.ig-welcome-open { overflow:hidden; }
   transition:background-color .18s,color .18s;
 }
 .ig-welcome-choice bdi { min-width:0; overflow-wrap:anywhere; }
-.ig-welcome-choice:is([lang="ar"],[lang="fa"]) bdi {font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.55}
+.ig-welcome-choice:is([lang="ar"],[lang="fa"]) bdi {font-family:"Noto Sans Arabic Foyer","Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.55}
 .ig-welcome-code {
   flex:none;
   margin-inline-start:auto;
