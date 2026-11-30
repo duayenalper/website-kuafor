@@ -30,7 +30,7 @@ h1,h2,h3,p,dl,dd{margin:0}a{color:inherit}button,input,select{font:inherit}a,but
 .menu-section{background:var(--paper);padding:clamp(54px,5.5vw,89px) 0 clamp(60px,6.6vw,96px)}
 .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:clamp(24px,2.5vw,38px)}.section-head .eyeline{color:#6f4e45}
 .section-head h2{font-family:var(--display);font-size:clamp(3.5rem,5.8vw,6.8rem);line-height:1;letter-spacing:-.036em;font-weight:400;margin-top:14px}.section-head h2 em{color:#974a3a;font-weight:400}.section-head>p{max-width:320px;color:#525449;font-size:1rem;line-height:1.55;text-wrap:pretty}
-.service-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.15vw,34px)}.photo-frame{aspect-ratio:1.64;background:#373a33;border-radius:2px;overflow:hidden;position:relative}
+.service-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.15vw,34px)}.photo-frame{aspect-ratio:1.64;background:#373a33;border-radius:2px;overflow:hidden;position:relative}
 .photo-frame img{height:100%;width:100%;object-fit:cover;object-position:50% 40%;display:block;filter:saturate(.55);transition:transform .4s ease,filter .3s ease}
 .service-card:hover img{transform:scale(1.026);filter:saturate(.9)}.service-card:nth-child(2) img{object-position:50% 45%}.service-card:nth-child(3) img{object-position:50% 40%}
 .card-text{padding-top:16px;border-bottom:1px solid #c8bfae;padding-bottom:10px}.card-text h3{font-family:var(--display);font-size:clamp(2rem,2.9vw,3.35rem);font-weight:400;line-height:1.02;letter-spacing:-.02em}.card-text p{margin:11px 0 7px;max-width:32ch;line-height:1.5;color:#5a5a4f}
@@ -168,3 +168,9 @@ h1,h2,h3,p,dl,dd{margin:0}a{color:inherit}button,input,select{font:inherit}a,but
   .ig-footer .footer-inner span { margin-block: .4rem .8rem; }
   .ig-footer .footer-inner > a { margin: 0; justify-self: start; }
 }
+
+/* Four service cards remain comfortably readable across intermediate widths. */
+@media (min-width:641px) and (max-width:1100px){.service-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.service-card-groom .photo-frame img{object-position:50% 42%}
+.card-actions{display:flex;flex-wrap:wrap;column-gap:16px;align-items:center}
+@media(max-width:640px){.card-actions{column-gap:12px}}
