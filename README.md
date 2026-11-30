@@ -11,6 +11,7 @@ Türkçe (TR), English (EN), العربية (AR), Русский (RU), فارس�
 
 Ana giriş adresi (`/`) ilk ziyarette tam ekran dil karşılama deneyimini açar.
 Dil seçimi `ismail-gul.saloon.language.v1` anahtarıyla localStorage içinde (erişilemiyorsa sessionStorage içinde) saklanır; mevcut dil menüsü de bu tercihi günceller. Sonraki ana girişlerde kayıtlı dil kullanılır, doğrudan dil ve bölüm bağlantıları korunur. İlk seçimde Türkçe devam edilebilir veya Escape ile karşılama kapatılabilir. JavaScript ya da modal desteği olmasa da ana içerik erişilebilir kalır.
+Karşılamadaki sabit العربية ve فارسی dil adları, mevcut Noto Sans Arabic Regular fontundan türetilen `assets/noto-sans-arabic-foyer.woff2` alt kümesini kullanır; tam fontlar, diğer metinler ve mevcut OFL lisansı değişmez.
 
 ## Teknolojiler ve dosyalar
 
