@@ -88,8 +88,6 @@ h1,h2,h3,p,dl,dd{margin:0}a{color:inherit}button,input,select{font:inherit}a,but
   color: #fbf4e6;
 }
 .visit-route:hover { background: #44483d; }
-.visit-tour { color: #674638; }
-.visit-tour:hover, .visit-tour:focus-visible { text-decoration: underline; text-underline-offset: .24em; }
 .visit-details {
   display: grid;
   gap: clamp(1.5rem, 2.8vw, 2.5rem);
