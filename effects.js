@@ -153,6 +153,7 @@
   function settleScenes() {
     flushPaint();
     const finished = scenes.filter(scene => scene.progress === 1 && !scene.track.hasAttribute('data-reveal-compact'));
+    glass?.removeAttribute('data-mirror-moving');
     if (!finished.length) return;
     // Only after native momentum ends, reclaim the spent tracks top to bottom.
     for (const scene of finished) compact(scene, window.scrollY > 0);
@@ -167,6 +168,7 @@
   }
 
   function schedulePaint() {
+    if (reducedMotion.matches || (detailProgress === 1 && scenes.every(scene => scene.progress === 1 && scene.track.hasAttribute('data-reveal-compact')))) return;
     if (!frame) frame = window.requestAnimationFrame(paint);
   }
 

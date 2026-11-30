@@ -133,6 +133,7 @@ html.ig-sheet-open {overflow:hidden}
 .ig-language-menu summary {display:flex;align-items:center;justify-content:center;gap:6px;min-width:56px;min-height:44px;padding:0 8px;list-style:none;cursor:pointer;color:#f4f0e7;border:1px solid #c4bbab70;border-radius:3px;font-size:.78rem;font-weight:600;letter-spacing:.06em}
 .ig-language-menu summary::-webkit-details-marker {display:none}
 .ig-language-menu summary svg {width:16px;height:16px}
+.ig-language-menu:not([open]) .ig-language-options {display:none}
 .ig-language-menu[open] summary svg {transform:rotate(180deg)}
 .ig-language-options {position:absolute;top:calc(100% + 8px);right:0;z-index:40;width:min(210px,calc(100vw - 24px));max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain;padding:6px;background:#191b17;border:1px solid #777166;border-radius:3px;box-shadow:0 12px 32px #0007}
 .ig-language-options a,.ig-language-current {display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;min-height:44px;font-size:.9rem;line-height:1.25;color:#e3dfd4}
@@ -182,4 +183,4 @@ html:not(:lang(tr)):not(:lang(en)) .ig-sheet-body h2{overflow-wrap:anywhere;font
 .ig-language-options small{unicode-bidi:isolate;direction:ltr;flex:none}
 .ig-language-options [lang="ar"] bdi,.ig-language-options [lang="fa"] bdi{font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif}
 
-@font-face{font-family:"Noto Sans Arabic";src:url("assets/noto-sans-arabic-regular.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Sans Arabic";src:url("assets/noto-sans-arabic-regular.woff2") format("woff2");font-weight:400;font-display:swap}
