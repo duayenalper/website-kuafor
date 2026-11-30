@@ -9,6 +9,9 @@ Ankara, Çankaya ve Oran'daki erkek kuaförünün on dilde, statik tanıtım ve 
 
 Türkçe (TR), English (EN), العربية (AR), Русский (RU), فارسی (FA), Français (FR), Deutsch (DE), Azərbaycanca (AZ), Español (ES), Italiano (IT). Her dilin statik HTML sayfası kendi URL'sinde, ortak CSS ve JavaScript dosyalarıyla sunulur. Dil seçici geçerli bölümü korur; locales.js randevu ve takvim metinlerini sağlar. Arapça ve Farsça sağdan sola (RTL) çalışır; rtl.css yön, tipografi, menüler ve animasyonları uyumlar. Dil sırası Oran için mahalle düzeyinde ölçülmüş bir konuşmacı sıralaması değil, Ankara/Çankaya bağlamında tahmini müşteri iletişim önceliğidir.
 
+Ana giriş adresi (`/`) ilk ziyarette tam ekran dil karşılama deneyimini açar.
+Dil seçimi `ismail-gul.saloon.language.v1` anahtarıyla localStorage içinde (erişilemiyorsa sessionStorage içinde) saklanır; mevcut dil menüsü de bu tercihi günceller. Sonraki ana girişlerde kayıtlı dil kullanılır, doğrudan dil ve bölüm bağlantıları korunur. İlk seçimde Türkçe devam edilebilir veya Escape ile karşılama kapatılabilir. JavaScript ya da modal desteği olmasa da ana içerik erişilebilir kalır.
+
 ## Teknolojiler ve dosyalar
 
 HTML5, CSS ve Vanilla JavaScript; derleme, backend veya paket kurulumu gerekmez.
@@ -21,7 +24,8 @@ HTML5, CSS ve Vanilla JavaScript; derleme, backend veya paket kurulumu gerekmez.
 | scenes.css / effects.css / mirror-scroll.css | Makas, detay, ayna efektleri |
 | effects.js | Kaydırma ilerlemesi, oturumda bir kez açılma |
 | chrome.css / chrome.js | Menü, mobil alt bar, randevu penceresi |
-| language.js / locales.js | Dil seçici ve yerelleştirilmiş randevu/takvim metni |
+| language.js / locales.js | Dil seçici, tercih saklama ve yerelleştirilmiş randevu/takvim metni |
+| welcome.css / welcome.js | Ana girişte bir defalık karşılama ve dil seçimi |
 | salon-config.js / booking-calendar.js / booking-calendar.css | İsteğe bağlı Google Takvim |
 | assets/ | WebP görseller, yerel fontlar, SVG, sosyal paylaşım görseli, fotoğraf künyeleri |
 | sitemap.xml / robots.txt | Tarama ve sayfa keşfi |
