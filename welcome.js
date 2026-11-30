@@ -1,8 +1,9 @@
-// Root entrance: native modal, one explicit choice, no dependency or history entry.
+// Shared first-visit language prompt; the current URL always determines the visible language.
 (() => {
   const root = document.documentElement;
   const dialog = document.getElementById('ig-welcome');
-  const key = 'ismail-gul.saloon.language.v1';
+  const key = 'ismail-gul.saloon.language-popup.v1';
+  const currentLanguage = root.lang;
   const valid = /^(tr|en|ar|ru|fa|fr|de|az|es|it)$/;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let leaving = false;
@@ -45,18 +46,16 @@
   // Do not replay an entrance if a different tab or a cached page already picked a language.
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
-    delete root.dataset.welcomeStart;
     if (dialog.open && (leaving || readChoice())) closeWelcome(false);
   });
 
-  if (root.dataset.welcomeStart !== 'show') return;
-  delete root.dataset.welcomeStart;
+  if (readChoice()) return;
   if (typeof dialog?.showModal !== 'function') return;
 
   const links = [...dialog.querySelectorAll('[data-welcome-language]')];
-  const continueButton = dialog.querySelector('[data-welcome-continue]');
-  const focusables = [...links, continueButton];
-  const heading = dialog.querySelector('#ig-welcome-title');
+  const closeButton = dialog.querySelector('[data-welcome-close]');
+  const focusables = [closeButton, ...links];
+  const brand = dialog.querySelector('.ig-welcome-brand');
 
   // Search parameters and direct section links survive choosing a language.
   for (const link of links) {
@@ -70,10 +69,10 @@
     if (leaving || !valid.test(code)) return;
     leaving = true;
     remember(code);
-    (link || links[0]).setAttribute('data-selected', '');
-    const same = code === 'tr';
+    if (link) link.setAttribute('data-selected', '');
+    const same = code === currentLanguage;
     dialog.dataset.leaving = same ? 'same' : 'navigate';
-    const duration = motion.matches ? 0 : (same ? 280 : 160);
+    const duration = motion.matches ? 0 : 180;
     function finish() {
       if (same) { closeWelcome(); return; }
       location.replace(link.href);
@@ -101,15 +100,16 @@
     });
     link.addEventListener('auxclick', event => { if (event.button === 1) remember(link.dataset.welcomeLanguage); });
   }
-  continueButton.addEventListener('click', () => choose('tr'));
-  dialog.addEventListener('cancel', event => { event.preventDefault(); choose('tr'); });
+  closeButton.addEventListener('click', () => choose(currentLanguage));
+  dialog.addEventListener('click', event => { if (event.target === dialog) { const bounds = dialog.getBoundingClientRect(); if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) choose(currentLanguage); } });
+  dialog.addEventListener('cancel', event => { event.preventDefault(); choose(currentLanguage); });
   dialog.addEventListener('close', () => { root.classList.remove('ig-welcome-open'); clearTimeout(navigationTimer); });
   dialog.addEventListener('keydown', event => {
     // Keep modal traversal inside the foyer, including browsers that Tab to their chrome.
     event.stopPropagation();
     if (event.key !== 'Tab') return;
     const focused = document.activeElement;
-    if (event.shiftKey && (focused === focusables[0] || focused === heading)) {
+    if (event.shiftKey && ((focused === focusables[0] || focused === brand))) {
       event.preventDefault(); focusables.at(-1).focus();
     } else if (!event.shiftKey && focused === focusables.at(-1)) {
       event.preventDefault(); focusables[0].focus();
@@ -122,7 +122,7 @@
   try {
     dialog.showModal();
     root.classList.add('ig-welcome-open');
-    heading.focus({preventScroll:true});
+    brand.focus({preventScroll:true});
   } catch {
     if (dialog.open) dialog.close();
     root.classList.remove('ig-welcome-open');

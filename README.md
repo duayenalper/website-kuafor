@@ -9,9 +9,7 @@ Ankara, Çankaya ve Oran'daki erkek kuaförünün on dilde, statik tanıtım ve 
 
 Türkçe (TR), English (EN), العربية (AR), Русский (RU), فارسی (FA), Français (FR), Deutsch (DE), Azərbaycanca (AZ), Español (ES), Italiano (IT). Her dilin statik HTML sayfası kendi URL'sinde, ortak CSS ve JavaScript dosyalarıyla sunulur. Dil seçici geçerli bölümü korur; locales.js randevu ve takvim metinlerini sağlar. Arapça ve Farsça sağdan sola (RTL) çalışır; rtl.css yön, tipografi, menüler ve animasyonları uyumlar. Dil sırası Oran için mahalle düzeyinde ölçülmüş bir konuşmacı sıralaması değil, Ankara/Çankaya bağlamında tahmini müşteri iletişim önceliğidir.
 
-Ana giriş adresi (`/`) ilk ziyarette tam ekran dil karşılama deneyimini açar.
-Dil seçimi `ismail-gul.saloon.language.v1` anahtarıyla localStorage içinde (erişilemiyorsa sessionStorage içinde) saklanır; mevcut dil menüsü de bu tercihi günceller. Sonraki ana girişlerde kayıtlı dil kullanılır, doğrudan dil ve bölüm bağlantıları korunur. İlk seçimde Türkçe devam edilebilir veya Escape ile karşılama kapatılabilir. JavaScript ya da modal desteği olmasa da ana içerik erişilebilir kalır.
-Karşılamadaki sabit العربية ve فارسی dil adları, mevcut Noto Sans Arabic Regular fontundan türetilen `assets/noto-sans-arabic-foyer.woff2` alt kümesini kullanır; tam fontlar, diğer metinler ve mevcut OFL lisansı değişmez.
+İlk ziyarette mevcut ana sayfanın üzerinde ortak, kapatılabilir bir dil penceresi açılır. Ana adres her zaman Türkçedir; doğrudan dil URL’leri kendi dilinde kalır. Dil seçimi veya kapatma, `ismail-gul.saloon.language-popup.v1` anahtarıyla hatırlanır (localStorage, gerektiğinde sessionStorage). Tekrar ziyaretlerde pencere açılmaz; mevcut dil menüsü kullanılabilir. Karşılama etiketlerinde küçük Noto Arabic alt kümesi kullanılır, tam fontlar ve lisans değişmez. JavaScript veya modal desteği yoksa içerik erişilebilir kalır.
 
 ## Teknolojiler ve dosyalar
 
