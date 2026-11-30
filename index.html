@@ -4,6 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#171816">
+  <script>
+  // Decide before the body is painted; explicit language URLs have no entrance gate.
+  (() => {
+    const key = 'ismail-gul.saloon.language.v1';
+    const valid = /^(tr|en|ar|ru|fa|fr|de|az|es|it)$/;
+    let choice;
+    for (const storage of ['localStorage', 'sessionStorage']) {
+      try { const value = window[storage].getItem(key); if (valid.test(value)) { choice = value; break; } } catch {}
+    }
+    const root = document.documentElement;
+    const back = performance.getEntriesByType?.('navigation')[0]?.type === 'back_forward';
+    if (!choice) root.dataset.welcomeStart = 'show';
+    else if (choice !== 'tr' && !back) {
+      root.dataset.welcomeStart = 'redirect';
+      const target = new URL(choice + '/', location.href);
+      target.search = location.search;
+      target.hash = location.hash;
+      // If navigation is interrupted, fail open rather than leave a blank page.
+      setTimeout(() => { if (root.dataset.welcomeStart === 'redirect') delete root.dataset.welcomeStart; }, 1800);
+      location.replace(target.href);
+    }
+  })();
+  </script>
   <link rel="canonical" href="https://duayenalper.github.io/website-kuafor/">
   <link rel="alternate" hreflang="tr" href="https://duayenalper.github.io/website-kuafor/">
   <link rel="alternate" hreflang="en" href="https://duayenalper.github.io/website-kuafor/en/">
@@ -20,10 +43,10 @@
   <title>İsmail Gül Saloon — Oran, Çankaya, Ankara Erkek Kuaförü</title>
   <link rel="icon" href="assets/signet.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/cut-soft.webp" media="(min-height: 320px) and (prefers-reduced-motion: no-preference)" fetchpriority="high">
-  <link rel="stylesheet" href="saloon.css?v=notour1"><link rel="stylesheet" href="effects.css?v=8ce9357a0a"><link rel="stylesheet" href="scenes.css?v=851f6be5c6"><link rel="stylesheet" href="mirror-scroll.css?v=quality2"><link rel="stylesheet" href="chrome.css?v=quality3">
+  <link rel="stylesheet" href="saloon.css?v=notour1"><link rel="stylesheet" href="effects.css?v=8ce9357a0a"><link rel="stylesheet" href="scenes.css?v=851f6be5c6"><link rel="stylesheet" href="mirror-scroll.css?v=quality2"><link rel="stylesheet" href="chrome.css?v=quality3"><link rel="stylesheet" href="welcome.css?v=1">
   <script defer src="effects.js?v=quality2"></script><script defer src="locales.js?v=rtl1"></script><script defer src="chrome.js?v=quality2"></script>
   <link rel="stylesheet" href="booking-calendar.css"><script defer src="salon-config.js"></script><script defer src="booking-calendar.js?v=8lang1"></script>
-  <script defer src="language.js?v=quality2"></script>
+  <script defer src="language.js?v=welcome1"></script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="İsmail Gül Saloon">
   <meta property="og:title" content="İsmail Gül Saloon — Oran, Çankaya, Ankara Erkek Kuaförü">
@@ -140,6 +163,42 @@
 </head>
 <body>
 <a class="skip-ig" href="#icerik">İçeriğe geç</a>
+<dialog id="ig-welcome" class="ig-welcome" aria-labelledby="ig-welcome-title" aria-describedby="ig-welcome-prompt">
+  <div class="ig-welcome-shell">
+    <div class="ig-welcome-top">
+      <div class="ig-brand ig-welcome-brand">
+        <span class="ig-sigil" aria-hidden="true"><i>İ</i><b>G</b></span>
+        <span class="ig-wordmark"><strong>İSMAİL GÜL</strong> <small>SALOON</small></span>
+      </div>
+      <span class="ig-welcome-location">Oran <span aria-hidden="true">·</span> Ankara</span>
+    </div>
+    <div class="ig-welcome-spread">
+      <div class="ig-welcome-intro">
+        <div class="ig-welcome-rule" aria-hidden="true"></div>
+        <h2 id="ig-welcome-title" tabindex="-1" autofocus>Hoş geldiniz.<br><em lang="en">Welcome.</em></h2>
+      </div>
+      <div class="ig-welcome-panel">
+        <div id="ig-welcome-prompt" class="ig-welcome-prompt">
+          <span>Dilinizi seçin</span> <span lang="en">Choose your language</span>
+        </div>
+        <ul class="ig-welcome-languages">
+          <li><a class="ig-welcome-choice" href="./" data-welcome-language="tr" lang="tr" hreflang="tr"><bdi dir="ltr">Türkçe</bdi> <span class="ig-welcome-code" dir="ltr">TR</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 8h9m-4-4 4 4-4 4"/></svg></a></li>
+          <li><a class="ig-welcome-choice" href="en/" data-welcome-language="en" lang="en" hreflang="en"><bdi dir="ltr">English</bdi> <span class="ig-welcome-code" dir="ltr">EN</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 8h9m-4-4 4 4-4 4"/></svg></a></li>
+          <li><a class="ig-welcome-choice" href="ar/" data-welcome-language="ar" lang="ar" hreflang="ar"><bdi dir="rtl">العربية</bdi> <span class="ig-welcome-code" dir="ltr">AR</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 8h9m-4-4 4 4-4 4"/></svg></a></li>
+          <li><a class="ig-welcome-choice" href="ru/" data-welcome-language="ru" lang="ru" hreflang="ru"><bdi dir="ltr">Русский</bdi> <span class="ig-welcome-code" dir="ltr">RU</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 8h9m-4-4 4 4-4 4"/></svg></a></li>
+          <li><a class="ig-welcome-choice" href="fa/" data-welcome-language="fa" lang="fa" hreflang="fa"><bdi dir="rtl">فارسی</bdi> <span class="ig-welcome-code" dir="ltr">FA</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 8h9m-4-4 4 4-4 4"/></svg></a></li>
+          <li><a class="ig-welcome-choice" href="fr/" data-welcome-language="fr" lang="fr" hreflang="fr"><bdi dir="ltr">Français</bdi> <span class="ig-welcome-code" dir="ltr">FR</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 8h9m-4-4 4 4-4 4"/></svg></a></li>
+          <li><a class="ig-welcome-choice" href="de/" data-welcome-language="de" lang="de" hreflang="de"><bdi dir="ltr">Deutsch</bdi> <span class="ig-welcome-code" dir="ltr">DE</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 8h9m-4-4 4 4-4 4"/></svg></a></li>
+          <li><a class="ig-welcome-choice" href="az/" data-welcome-language="az" lang="az" hreflang="az"><bdi dir="ltr">Azərbaycanca</bdi> <span class="ig-welcome-code" dir="ltr">AZ</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 8h9m-4-4 4 4-4 4"/></svg></a></li>
+          <li><a class="ig-welcome-choice" href="es/" data-welcome-language="es" lang="es" hreflang="es"><bdi dir="ltr">Español</bdi> <span class="ig-welcome-code" dir="ltr">ES</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 8h9m-4-4 4 4-4 4"/></svg></a></li>
+          <li><a class="ig-welcome-choice" href="it/" data-welcome-language="it" lang="it" hreflang="it"><bdi dir="ltr">Italiano</bdi> <span class="ig-welcome-code" dir="ltr">IT</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 8h9m-4-4 4 4-4 4"/></svg></a></li>
+        </ul>
+        <button type="button" class="ig-welcome-continue" data-welcome-continue><span>Türkçe devam et <small lang="en">Continue in Turkish</small></span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 8h9m-4-4 4 4-4 4"/></svg></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<script src="welcome.js?v=1"></script>
 <header class="ig-header" id="site-header">
   <div class="ig-header-inner">
     <a class="ig-brand" href="#baslangic" aria-label="İG İSMAİL GÜL SALOON, ana sayfa">

@@ -1,0 +1,226 @@
+/* A full-screen editorial foyer, built from the salon's existing palette and type. */
+html[data-welcome-start="redirect"] body { visibility:hidden; }
+html.ig-welcome-open { overflow:hidden; }
+.ig-welcome {
+  --ig-paper:#f4f0e7;
+  --welcome-muted:#bcb8aa;
+  --welcome-line:#d9d1be38;
+  --welcome-accent:#dcae93;
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  height:100dvh;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  border:0;
+  padding:0;
+  background:radial-gradient(ellipse at 9% 12%,#30332a 0%,transparent 63%),linear-gradient(125deg,#20221c,#171816 68%);
+  color:var(--ig-paper);
+  font-family:var(--sans,system-ui,sans-serif);
+  color-scheme:dark;
+  overflow:auto;
+  overscroll-behavior:contain;
+  isolation:isolate;
+}
+.ig-welcome:not([open]) { display:none; }
+.ig-welcome::backdrop { background:transparent; }
+.ig-welcome-shell {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-height:100%;
+  width:min(100%,1440px);
+  margin-inline:auto;
+  padding:max(env(safe-area-inset-top),clamp(2rem,5vw,4.9rem)) max(env(safe-area-inset-right),clamp(2rem,7vw,7.5rem)) max(env(safe-area-inset-bottom),clamp(2rem,5vw,4.9rem)) max(env(safe-area-inset-left),clamp(2rem,7vw,7.5rem));
+}
+.ig-welcome-shell::before {
+  position:absolute;
+  content:"";
+  inset:clamp(.65rem,1.8vw,1.4rem);
+  border:1px solid #e3d9c51e;
+  pointer-events:none;
+}
+.ig-welcome-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:1rem;
+}
+.ig-welcome-brand { min-height:40px; }
+.ig-welcome-brand .ig-wordmark strong {font-size:clamp(.85rem,1.22vw,1.15rem)}
+.ig-welcome-brand .ig-wordmark small {font-size:.65rem}
+.ig-welcome-location {
+  color:var(--welcome-muted);
+  font-size:.72rem;
+  font-weight:400;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.ig-welcome-location span { color:var(--welcome-accent); margin-inline:.14em; }
+.ig-welcome-spread {
+  flex:1;
+  display:grid;
+  grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);
+  align-items:center;
+  gap:clamp(2rem,6.5vw,6.5rem);
+  padding-block:clamp(2rem,7vh,6rem);
+}
+.ig-welcome-intro { min-width:0; }
+.ig-welcome-rule {
+  width:3rem;
+  height:2px;
+  background:#d07c60;
+  margin-bottom:clamp(1.4rem,3.5vw,2.75rem);
+  transform-origin:left;
+}
+#ig-welcome-title {
+  font:400 clamp(4.2rem,7.15vw,7.2rem)/.92 var(--display,Georgia,serif);
+  letter-spacing:-.034em;
+  text-wrap:balance;
+  margin:0;
+  outline:none;
+}
+#ig-welcome-title em {
+  display:block;
+  color:#d9bba4;
+  font-size:.83em;
+  font-weight:400;
+  margin-top:.13em;
+}
+.ig-welcome-panel {
+  min-width:0;
+  border-inline-start:1px solid var(--welcome-line);
+  padding-inline-start:clamp(1.5rem,4vw,3.6rem);
+}
+.ig-welcome-prompt {
+  display:grid;
+  gap:.2rem;
+  margin-bottom:clamp(1.1rem,3vh,1.85rem);
+}
+.ig-welcome-prompt > :first-child { font-size:1.2rem; font-weight:600; letter-spacing:.02em; }
+.ig-welcome-prompt > :last-child { color:var(--welcome-muted); font-size:.85rem; letter-spacing:.025em; }
+.ig-welcome-languages {
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 clamp(.8rem,2vw,1.65rem);
+  margin:0;
+  padding:0;
+}
+.ig-welcome-languages li { min-width:0; }
+.ig-welcome-languages li:nth-child(-n+2) { border-top:1px solid var(--welcome-line); }
+.ig-welcome-choice {
+  display:flex;
+  align-items:center;
+  gap:clamp(.3rem,.8vw,.65rem);
+  min-height:clamp(3.25rem,6.2vh,3.9rem);
+  padding:0 .25rem 0 .1rem;
+  border-bottom:1px solid var(--welcome-line);
+  text-decoration:none;
+  font-size:clamp(1rem,1.35vw,1.16rem);
+  font-weight:400;
+  color:var(--ig-paper);
+  transition:background-color .18s,color .18s;
+}
+.ig-welcome-choice bdi { min-width:0; overflow-wrap:anywhere; }
+.ig-welcome-choice:is([lang="ar"],[lang="fa"]) bdi {font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.55}
+.ig-welcome-code {
+  flex:none;
+  margin-inline-start:auto;
+  color:var(--welcome-muted);
+  font-size:.65rem;
+  font-weight:400;
+  letter-spacing:.09em;
+}
+.ig-welcome-choice svg,.ig-welcome-continue svg {
+  width:14px;
+  height:14px;
+  flex:none;
+  color:#c5a894;
+  transition:transform .2s,color .2s;
+}
+.ig-welcome-choice:is(:hover,:focus-visible,[data-selected]) { background:#f4f0e70b; color:#fff8e9; }
+.ig-welcome-choice:is(:hover,:focus-visible,[data-selected]) svg {transform:translateX(3px);color:#efc9a9}
+.ig-welcome-choice:focus-visible,.ig-welcome-continue:focus-visible { outline:2px solid #e69b7e; outline-offset:3px; }
+.ig-welcome-continue {
+  background:transparent;
+  border:0;
+  padding:.35rem .15rem;
+  color:var(--welcome-muted);
+  font:400 .78rem/1.4 var(--sans,system-ui,sans-serif);
+  display:flex;
+  align-items:center;
+  gap:.65rem;
+  min-height:44px;
+  margin-top:clamp(.75rem,2.2vh,1.25rem);
+  text-align:start;
+}
+.ig-welcome-continue small {font:inherit;display:block;}
+.ig-welcome-continue:hover { color:var(--ig-paper); }
+.ig-welcome-continue:hover svg {transform:translateX(3px)}
+.ig-welcome[data-leaving] { pointer-events:none; }
+@media(prefers-reduced-motion:no-preference) {
+  .ig-welcome[open] .ig-welcome-rule { animation:ig-welcome-rule-in .42s cubic-bezier(.2,.8,.2,1) both; }
+  .ig-welcome[open] .ig-welcome-intro {animation:ig-welcome-settle .42s cubic-bezier(.2,.8,.2,1) both;}
+  .ig-welcome[open] .ig-welcome-panel {animation:ig-welcome-settle .38s cubic-bezier(.2,.8,.2,1) both;}
+  .ig-welcome[data-leaving="same"] {animation:ig-welcome-out .28s cubic-bezier(.35,0,.2,1) both;}
+  .ig-welcome[data-leaving="navigate"] .ig-welcome-spread {animation:ig-welcome-navigate .16s ease-out both;}
+  @keyframes ig-welcome-rule-in {from{transform:scaleX(.35)} to{transform:scaleX(1)}}
+  @keyframes ig-welcome-settle {from{transform:translateY(8px)} to{transform:translateY(0)}}
+  @keyframes ig-welcome-out {from{transform:translateY(0);opacity:1} to{transform:translateY(-22px);opacity:0}}
+  @keyframes ig-welcome-navigate {from{transform:translateY(0);opacity:1} to{transform:translateY(-7px);opacity:.9}}
+}
+@media(max-width:899px) {
+  .ig-welcome-shell {
+    width:min(100%,650px);
+    padding:max(env(safe-area-inset-top),clamp(1.2rem,4vw,2.5rem)) max(env(safe-area-inset-right),clamp(1.3rem,5vw,2.6rem)) max(env(safe-area-inset-bottom),clamp(1.1rem,4vw,2.5rem)) max(env(safe-area-inset-left),clamp(1.3rem,5vw,2.6rem));
+  }
+  .ig-welcome-shell::before {inset:.55rem}
+  .ig-welcome-spread {grid-template-columns:1fr;align-content:center;gap:clamp(1.6rem,4.4vh,2.8rem);padding-block:clamp(1.6rem,4.5vh,2.9rem);}
+  #ig-welcome-title {font-size:clamp(3.5rem,10vw,5.7rem);}
+  .ig-welcome-rule {width:2.05rem;margin-bottom:1rem;}
+  .ig-welcome-panel {border:0;padding:0;}
+  .ig-welcome-choice {min-height:clamp(3rem,6.2vh,3.65rem);font-size:1.03rem;}
+  .ig-welcome-prompt {margin-bottom:1rem;}
+}
+@media(max-width:430px) {
+  .ig-welcome-location {font-size:.64rem;letter-spacing:.07em;}
+  .ig-welcome-brand .ig-wordmark small {font-size:.59rem;}
+  .ig-welcome-languages {column-gap:.9rem}
+  .ig-welcome-choice {gap:.35rem;}
+  .ig-welcome-code {font-size:.61rem;}
+}
+@media(max-width:350px) {
+  .ig-welcome-choice {font-size:.93rem;gap:.3rem;}
+  .ig-welcome-choice svg {display:none;}
+}
+/* Compact mobile screens still have ten 44px choices; the dialog can scroll on zoom. */
+@media(max-width:899px) and (max-height:650px) {
+  .ig-welcome-shell {padding-block:max(env(safe-area-inset-top),1.05rem) max(env(safe-area-inset-bottom),1.05rem)}
+  .ig-welcome-spread {gap:.9rem;padding-block:1.05rem 0;}
+  #ig-welcome-title {font-size:clamp(2.9rem,10vw,4.5rem);}
+  .ig-welcome-rule {margin-bottom:.65rem;}
+  .ig-welcome-prompt {gap:.06rem;margin-bottom:.55rem;}
+  .ig-welcome-prompt > :first-child {font-size:1.06rem}
+  .ig-welcome-prompt > :last-child {font-size:.78rem}
+  .ig-welcome-choice {min-height:44px;}
+  .ig-welcome-continue {margin-top:.35rem;}
+}
+@media(min-width:640px) and (max-height:540px) {
+  .ig-welcome-shell {width:min(100%,1100px);padding:max(env(safe-area-inset-top),.875rem) max(env(safe-area-inset-right),clamp(1.5rem,5vw,3.4rem)) max(env(safe-area-inset-bottom),.6rem) max(env(safe-area-inset-left),clamp(1.5rem,5vw,3.4rem));}
+  .ig-welcome-spread {grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(1.5rem,5vw,3.6rem);padding-block:.35rem 0;}
+  #ig-welcome-title {font-size:clamp(3rem,6.5vw,4.7rem);}
+  .ig-welcome-rule {margin-bottom:.8rem;}
+  .ig-welcome-panel {border-inline-start:1px solid var(--welcome-line);padding-inline-start:1.2rem;}
+  .ig-welcome-prompt {gap:.08rem;margin-bottom:.35rem;line-height:1.3;}
+  .ig-welcome-prompt > :first-child {font-size:1.05rem;}
+  .ig-welcome-prompt > :last-child {font-size:.76rem;}
+  .ig-welcome-choice {min-height:44px;font-size:1rem;}
+  .ig-welcome-continue {margin-top:.2rem;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .ig-welcome,.ig-welcome * {animation:none!important;transition:none!important;}
+}
