@@ -28,8 +28,9 @@
     if (selected === selectedSection) return;
     selectedSection = selected;
     navLinks.forEach(link => {
-      if (link.dataset.section === selected) link.setAttribute('aria-current','location');
-      else link.removeAttribute('aria-current');
+      if (link.dataset.section === selected) {
+        if (!link.hasAttribute('aria-current')) link.setAttribute('aria-current','location');
+      } else if (link.hasAttribute('aria-current')) link.removeAttribute('aria-current');
     });
   }
 
@@ -49,7 +50,7 @@
     const chosenDay = dateField.valueAsDate;
     dateField.setCustomValidity(chosenDay?.getUTCDay() === 0 ? text.closedSunday : '');
     if (chosenDay && dateField.validity.valid) {
-      const readable = new Intl.DateTimeFormat(locale, {day:'numeric',month:'long',year:'numeric',weekday:'long',timeZone:'UTC'}).format(chosenDay);
+      const readable = dateFormatter.format(chosenDay);
       lines.push(text.day + readable);
     }
     lines.push(text.closing);
@@ -62,21 +63,15 @@
     return (trigger.getAttribute('data-service') || trigger.getAttribute('data-booking') || '').trim();
   }
 
-  function setService(trigger) {
-    const labels = new Set();
-    document.querySelectorAll('[data-booking]').forEach(item => {
-      const name = serviceLabel(item);
-      if (name) labels.add(name);
-    });
-    const defaultOption = new Option(text.general,'');
-    picker.replaceChildren(defaultOption, ...Array.from(labels, label => new Option(label,label)));
-    picker.value = serviceLabel(trigger);
-  }
+  // Service labels are static; build the select once, not on every opening.
+  const labels = new Set([...document.querySelectorAll('[data-booking]')].map(serviceLabel).filter(Boolean));
+  picker.replaceChildren(new Option(text.general,''), ...Array.from(labels, label => new Option(label,label)));
+  const dateFormatter = new Intl.DateTimeFormat(locale, {day:'numeric',month:'long',year:'numeric',weekday:'long',timeZone:'UTC'});
 
   function openBooking(trigger) {
     if (dialog.open || typeof dialog.showModal !== 'function') return false;
     lastTrigger = trigger;
-    setService(trigger);
+    picker.value = serviceLabel(trigger);
     dateField.min = salonToday();
     dateField.value = '';
     syncMessage();

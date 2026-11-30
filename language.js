@@ -15,13 +15,17 @@
     if (['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key) && !menu.contains(event.target)) followHash = false;
   });
 
+  let previousHash;
   function keepSection() {
     const readingLine = window.innerHeight * .42;
     const anchored = followHash ? sections.find(element => '#'+element.id === location.hash) : null;
     const section = anchored || sections.find(element => element.getBoundingClientRect().bottom > readingLine) || sections.at(-1);
     if (!section) return;
+    const hash = section === sections[0] ? '' : section.id;
+    if (hash === previousHash) return;
+    previousHash = hash;
     links.forEach((link, index) => {
-      destinations[index].hash = section === sections[0] ? '' : section.id;
+      destinations[index].hash = hash;
       link.href = destinations[index].href;
     });
   }
@@ -34,8 +38,9 @@
   document.addEventListener('click', event => { if (menu.open && !menu.contains(event.target)) menu.open = false; });
   menu.addEventListener('keydown', event => {
     if (event.key === 'Escape' && menu.open) {
+      event.preventDefault();
       menu.open = false;
-      menu.querySelector('summary').focus();
+      menu.querySelector('summary').focus({preventScroll:true});
     }
   });
   window.addEventListener('pageshow', keepSection);

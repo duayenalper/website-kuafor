@@ -1,6 +1,6 @@
 /* RTL editions share the original photos and components; only direction and typography change. */
-@font-face{font-family:"Noto Naskh Arabic";src:url("assets/noto-naskh-arabic-regular.woff") format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:"Noto Sans Arabic";src:url("assets/noto-sans-arabic-bold.woff") format("woff");font-weight:600 800;font-display:swap}
+@font-face{font-family:"Noto Naskh Arabic";src:url("assets/noto-naskh-arabic-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Sans Arabic";src:url("assets/noto-sans-arabic-bold.woff2") format("woff2");font-weight:600 800;font-display:swap}
 html[dir="rtl"]{--display:"Noto Naskh Arabic",Instrument,Georgia,serif;--sans:"Noto Sans Arabic","DM Sans",Tahoma,Arial,sans-serif}
 html[dir="rtl"] body{text-align:start;line-height:1.75}
 html[dir="rtl"] :is(h1,h2,h3,.fx-kicker,.eyeline,.fx-terms,.scene-eyebrow,.fx-corner){letter-spacing:normal}
