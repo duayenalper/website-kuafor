@@ -57,7 +57,7 @@
 .ig-sheet-actions [hidden] {display:none!important}
 .ig-header :focus-visible,.ig-tabs :focus-visible,.ig-booking-sheet :focus-visible {outline:2px solid #df9a76;outline-offset:3px}
 html.ig-sheet-open {overflow:hidden}
-@keyframes ig-sheet-in {from {transform:translateY(12px);opacity:.6} to {transform:translateY(0);opacity:1}}
+@keyframes ig-sheet-in {from {transform:translateY(12px)} to {transform:translateY(0)}}
 @keyframes ig-shade-in {from {opacity:0} to {opacity:1}}
 @media(max-width:1023px) {
   .ig-header-inner {display:flex;justify-content:space-between;padding-inline:clamp(18px,5.1vw,38px);min-height:66px;gap:.5rem}
