@@ -2,7 +2,7 @@
 @font-face{font-family:"Noto Sans Arabic Foyer";src:url("assets/noto-sans-arabic-foyer.woff2") format("woff2");font-weight:400;font-display:swap}
 html.ig-welcome-open{overflow:hidden}
 .ig-welcome:not([open]){display:none}
-.ig-welcome{--ig-paper:#f4f0e7;position:fixed;inset:0;margin:auto;width:min(440px,calc(100% - 32px));max-width:none;max-height:calc(100% - 28px);max-height:calc(100dvh - 28px);border:1px solid #a59a7c66;border-radius:4px;padding:0;background:#1c201b;color:var(--ig-paper);color-scheme:dark;box-shadow:0 20px 70px #0007;font-family:var(--sans,system-ui,sans-serif);overflow:auto;overscroll-behavior:contain}
+.ig-welcome{--sans:"DM Sans",system-ui,sans-serif;--ig-paper:#f4f0e7;position:fixed;inset:0;margin:auto;width:min(440px,calc(100% - 32px));max-width:none;max-height:calc(100% - 28px);max-height:calc(100dvh - 28px);border:1px solid #a59a7c66;border-radius:4px;padding:0;background:#1c201b;color:var(--ig-paper);color-scheme:dark;box-shadow:0 20px 70px #0007;font-family:var(--sans,system-ui,sans-serif);overflow:auto;overscroll-behavior:contain}
 .ig-welcome::backdrop{background:#0b0c0a73;transition:background .18s ease}
 .ig-welcome-shell{position:relative;padding:clamp(19px,4.5vw,34px);padding-top:34px}
 .ig-welcome .ig-welcome-brand{display:flex;justify-content:center;gap:12px;width:fit-content;margin:0 auto 24px;padding-right:8px;min-height:40px;font-family:var(--sans,system-ui,sans-serif)}
