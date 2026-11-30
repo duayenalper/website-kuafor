@@ -1,0 +1,79 @@
+# İsmail Gül Saloon
+
+Ankara, Çankaya ve Oran'daki erkek kuaförünün Türkçe ve İngilizce, statik tanıtım ve randevu sitesi.
+
+- Türkçe: https://duayenalper.github.io/website-kuafor/
+- English: https://duayenalper.github.io/website-kuafor/en/
+
+## Teknolojiler ve dosyalar
+
+HTML5, CSS ve Vanilla JavaScript; derleme, backend veya paket kurulumu gerekmez.
+
+| Yol | İşlev |
+| --- | --- |
+| index.html / en/index.html | İki dilde sayfa, SEO ve hizmet içerikleri |
+| saloon.css | Temel tipografi, renkler, hizmetler ve ziyaret |
+| scenes.css / effects.css / mirror-scroll.css | Makas, detay, ayna efektleri |
+| effects.js | Kaydırma ilerlemesi, oturumda bir kez açılma |
+| chrome.css / chrome.js | Menü, mobil alt bar, randevu penceresi |
+| language.js | Dil geçişinde bölümün korunması |
+| salon-config.js / booking-calendar.js / booking-calendar.css | İsteğe bağlı Google Takvim |
+| assets/ | WebP görseller, yerel fontlar, SVG, sosyal paylaşım görseli, fotoğraf künyeleri |
+| sitemap.xml / robots.txt | Tarama ve sayfa keşfi |
+
+## Yerel geliştirme
+
+Depoyu klonlayın ve kök dizinde `python3 -m http.server 8000` çalıştırın.
+Tarayıcıda http://localhost:8000/ ve http://localhost:8000/en/ adreslerini açın.
+
+## Animasyonlar
+
+Native scroll ve sticky sahneler kullanılır. effects.js, requestAnimationFrame ile
+ilerlemeyi günceller; geometri okumaları CSS yazımlarından önce yapılır. Makas
+ve ayna tamamlanınca ilerleme sessionStorage içinde saklanır. Önceden bulanıklaştırılmış
+WebP katmanları tekrar tekrar filtre işlemeyi önler. Hareket azaltma tercihi
+(prefers-reduced-motion) etkinse fotoğraflar doğrudan görünür.
+
+## Dil ve hizmetler
+
+Her iki HTML dosyasında aynı bölüm ID'leri korunmalıdır. Yeni hizmet için
+service-cards içine service-card ekleyin; görselde alt metin ve gerçek boyutlar,
+kartta başlık, açıklama, data-booking ve dile uygun data-service bulunmalı.
+JSON-LD OfferCatalog listesini iki sayfada da güncelleyin. Damat tıraşı kartındaki
+Instagram Reels bağlantısını koruyun.
+
+## Randevu
+
+chrome.js seçilen hizmeti ve isteğe bağlı tarihi WhatsApp mesajına çevirir.
+Saat ve ücret salon tarafından teyit edilir; geçmiş günler ve pazar seçilemez.
+Telefon ve WhatsApp bağlantıları JavaScript kapalıyken de çalışır.
+Google Takvim istenirse salon-config.js içindeki googleAppointmentUrl alanına
+Google'ın herkese açık randevu programının URL'sini ekleyin. Boşsa takvim gizlenir.
+Gizli takvim kimlik bilgisi veya erişim anahtarı depoya eklemeyin.
+
+## SEO ve paylaşım
+
+Her sayfanın canonical, hreflang, açıklama, Open Graph ve Twitter Card
+etiketlerini; aynı HairSalon işletme kimliğini ve ilgili WebPage kaydını koruyun.
+Sosyal paylaşım görseli assets/social-preview.jpg (1200 × 630).
+İşletme bilgileri değiştiğinde iki sayfayı ve yapılandırılmış verileri birlikte
+güncelleyin. sitemap.xml iki dilin URL'lerini içerir.
+GitHub Pages bir proje alt dizininde yayınlandığından robots.txt burada erişilebilir
+olsa da arama motorları robots kurallarını alan adının kökünde arar
+(https://duayenalper.github.io/robots.txt). Kök site yönetiliyorsa sitemap bildirimi
+orada da yapılmalıdır; başka bir depoyu değiştirmek bu projenin kapsamı dışındadır.
+Sitemap ayrıca Google Search Console'a doğrudan gönderilebilir.
+
+## Test ve yayın
+
+1. 320, 390, 412, 768 ve 1440 piksel genişliklerde iki dili, yatay görünümü test edin.
+2. Kaydırma efektleri, geri dönüş, dil geçişi, azaltılmış hareket,
+   klavye odağı, mobil alt menü ve randevu penceresini kontrol edin.
+3. Konsol, görsel istekleri, telefon/WhatsApp/Instagram ve harita adreslerini kontrol edin.
+4. JSON-LD, sitemap ve sosyal görseli doğrulayın; gerçek cihazlarda Safari/Chrome ve
+   Lighthouse ile performans ölçümü yapın.
+5. Kaynak değişikliklerini main'e commit edin. Yayın için değişen dosyaları
+   gh-pages dalına aktarın. GitHub Actions'ta pages-build-deployment işlemini izleyin.
+6. Başarılı dağıtımın ardından canlı sitede iki dili ve yeni dosyaları doğrulayın;
+   eski önbelleğe takılırsa benzersiz sorgu parametresiyle kontrol edin.
+7. CSS/JS değiştiğinde iki HTML'deki ?v sürümünü güncelleyin.

@@ -113,9 +113,8 @@
   .has-scroll-scenes .scene-veil {
     display: block;
     z-index: 1;
-    background: rgb(26 29 24 / .75);
-    -webkit-backdrop-filter: grayscale(1) blur(5px);
-    backdrop-filter: grayscale(1) blur(5px);
+    /* Registered, pre-rendered blur avoids live full-screen backdrop processing. */
+    background: linear-gradient(rgb(26 29 24 / .75), rgb(26 29 24 / .75)), url("assets/cut-soft.webp") 50% 40% / cover no-repeat;
     /* The little cut in the veil follows the tips of the moving blades. */
     clip-path: polygon(
       var(--cut-edge) 0, 100% 0, 100% 100%, var(--cut-edge) 100%,
@@ -166,6 +165,7 @@
     --scene-rule-y: 36%;
   }
   .scene-photo { object-position: 52% 42%; }
+  .has-scroll-scenes .scene-veil { background-position: center, 52% 42%; }
   .scene-stage::after {
     background: linear-gradient(0deg, rgb(9 11 10 / .9), rgb(9 11 10 / .72) 23%, rgb(10 13 10 / .20) 54%, transparent 78%),
                 linear-gradient(90deg, rgb(12 15 12 / .24), transparent 75%);
@@ -195,3 +195,5 @@
 @media (max-height:319px) {
   .scroll-scene .scene-stage { min-height: 390px; }
 }
+
+
