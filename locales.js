@@ -88,6 +88,28 @@
     "closedSunday": "Salon bazar günləri bağlıdır. Zəhmət olmasa başqa gün seç.",
     "calendarCopy": "Google Təqvimdə saat seç və ya xidmətlər barədə WhatsApp vasitəsilə salonla əlaqə saxla.",
     "calendarTitle": "İsmail Gül Saloon — Google Təqvimdə boş saatlar"
+  },
+  "ar": {
+    "locale": "ar-SA-u-ca-gregory",
+    "general": "موعد عام",
+    "greeting": "مرحبًا، أود حجز موعد لدى İsmail Gül Saloon.",
+    "service": "الخدمة: ",
+    "day": "اليوم المفضل: ",
+    "closing": "هل يمكنكم إبلاغي بالمواعيد المتاحة والسعر؟",
+    "closedSunday": "الصالون مغلق يوم الأحد. يرجى اختيار يوم آخر.",
+    "calendarCopy": "اختر موعدًا عبر تقويم Google أو استفسر عن الخدمات عبر واتساب.",
+    "calendarTitle": "İsmail Gül Saloon — المواعيد المتاحة على تقويم Google"
+  },
+  "fa": {
+    "locale": "fa-IR-u-ca-gregory",
+    "general": "نوبت عمومی",
+    "greeting": "سلام، می‌خواهم در İsmail Gül Saloon نوبت رزرو کنم.",
+    "service": "خدمت: ",
+    "day": "روز دلخواه: ",
+    "closing": "لطفاً زمان‌های خالی و قیمت خدمات را اعلام می‌کنید؟",
+    "closedSunday": "سالن روز یکشنبه تعطیل است. لطفاً روز دیگری را انتخاب کنید.",
+    "calendarCopy": "در تقویم گوگل زمانی انتخاب کنید یا از طریق واتساپ درباره خدمات سالن بپرسید.",
+    "calendarTitle": "İsmail Gül Saloon — زمان‌های خالی در تقویم گوگل"
   }
 };
   window.salonI18n = locales[document.documentElement.lang] || locales.tr;

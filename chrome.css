@@ -176,3 +176,10 @@ html.ig-sheet-open {overflow:hidden}
 /* Translated headings and booking labels may be longer than Turkish or English. */
 html:not(:lang(tr)):not(:lang(en)) .ig-sheet-body h2{overflow-wrap:anywhere;font-size:clamp(2.5rem,6.5vw,4rem)}
 @media(min-width:1024px) and (max-width:1200px){.ig-header-inner{grid-template-columns:auto minmax(0,1fr) auto;padding-inline:1.5rem;gap:.65rem}.ig-desktop-nav{width:100%;gap:.35rem}.ig-desktop-nav a{font-size:.78rem;gap:.25rem}.ig-desktop-nav .ig-call{padding-inline:.7rem;font-size:.85rem}.ig-header-book{padding-inline:.65rem;font-size:.78rem;gap:.4rem}}
+
+/* Language names use their own writing direction even within another language. */
+.ig-language-options bdi{font-weight:500;overflow-wrap:anywhere}
+.ig-language-options small{unicode-bidi:isolate;direction:ltr;flex:none}
+.ig-language-options [lang="ar"] bdi,.ig-language-options [lang="fa"] bdi{font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif}
+
+@font-face{font-family:"Noto Sans Arabic";src:url("assets/noto-sans-arabic-regular.woff") format("woff");font-weight:400;font-display:swap}
