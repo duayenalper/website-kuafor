@@ -128,15 +128,19 @@ html.ig-sheet-open {overflow:hidden}
  .ig-sheet-fields {gap:7px;margin-bottom:12px}
 }
 
-.ig-language {display:flex;align-items:center;flex-shrink:0;gap:2px;padding:0 2px;margin-left:auto;min-height:44px}
-.ig-language a,.ig-language span {display:grid;place-items:center;min-width:40px;min-height:44px;position:relative;font-size:.76rem;font-weight:600;line-height:1;letter-spacing:.06em;color:#bcb9af}
-.ig-language a:hover,.ig-language a:focus-visible {color:#fff9ea}
-.ig-language [aria-current] {color:#fff5e6}
-.ig-language [aria-current]::after {content:"";position:absolute;width:14px;height:2px;bottom:6px;background:#d57864}
-@media(max-width:1023px) {
-  .ig-language {gap:0;padding:0}
-  .ig-language a,.ig-language span {min-width:44px}
-}
+.ig-language {position:relative;flex-shrink:0;margin-left:auto;min-height:44px}
+.ig-language-menu {position:relative}
+.ig-language-menu summary {display:flex;align-items:center;justify-content:center;gap:6px;min-width:56px;min-height:44px;padding:0 8px;list-style:none;cursor:pointer;color:#f4f0e7;border:1px solid #c4bbab70;border-radius:3px;font-size:.78rem;font-weight:600;letter-spacing:.06em}
+.ig-language-menu summary::-webkit-details-marker {display:none}
+.ig-language-menu summary svg {width:16px;height:16px}
+.ig-language-menu[open] summary svg {transform:rotate(180deg)}
+.ig-language-options {position:absolute;top:calc(100% + 8px);right:0;z-index:40;width:min(210px,calc(100vw - 24px));max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain;padding:6px;background:#191b17;border:1px solid #777166;border-radius:3px;box-shadow:0 12px 32px #0007}
+.ig-language-options a,.ig-language-current {display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;min-height:44px;font-size:.9rem;line-height:1.25;color:#e3dfd4}
+.ig-language-options small {font-size:.7rem;color:#bcb9af;letter-spacing:.07em}
+.ig-language-options a:hover,.ig-language-options a:focus-visible {background:#34372e;color:#fff9ea}
+.ig-language-current {color:#fff5e6;background:#34372e;border-inline-start:2px solid #d57864}
+@media(max-width:1023px) {.ig-language-menu summary {min-width:58px}}
+@media(max-width:355px) {.ig-tabs a {font-size:.68rem}.ig-tabs .ig-call {font-size:.72rem}}
 @media(max-width:355px) {
   .ig-header-inner {gap:3px;padding-inline:12px}
 }
@@ -168,3 +172,7 @@ html.ig-sheet-open {overflow:hidden}
   }
   .ig-header-inner { min-height: 52px; }
 }
+
+/* Translated headings and booking labels may be longer than Turkish or English. */
+html:not(:lang(tr)):not(:lang(en)) .ig-sheet-body h2{overflow-wrap:anywhere;font-size:clamp(2.5rem,6.5vw,4rem)}
+@media(min-width:1024px) and (max-width:1200px){.ig-header-inner{grid-template-columns:auto minmax(0,1fr) auto;padding-inline:1.5rem;gap:.65rem}.ig-desktop-nav{width:100%;gap:.35rem}.ig-desktop-nav a{font-size:.78rem;gap:.25rem}.ig-desktop-nav .ig-call{padding-inline:.7rem;font-size:.85rem}.ig-header-book{padding-inline:.65rem;font-size:.78rem;gap:.4rem}}

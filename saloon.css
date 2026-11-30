@@ -156,3 +156,8 @@ h1,h2,h3,p,dl,dd{margin:0}a{color:inherit}button,input,select{font:inherit}a,but
 .card-actions{display:flex;flex-wrap:wrap;column-gap:16px;align-items:center}
 @media(max-width:640px){.card-actions{column-gap:12px}}
 
+
+/* Long localized headings remain readable on narrow screens. */
+.card-text h3,.section-head h2,.visit-lead h2,.appointment-summary h2,.fx-prec-inner h3,.fx-mirror h3{overflow-wrap:anywhere;hyphens:auto}
+html:lang(ru){--display:Georgia,'Times New Roman',serif}
+@media(max-width:640px){.fx-terms{gap:.3rem;letter-spacing:.06em;font-size:clamp(.58rem,2.3vw,.73rem)}html:not(:lang(tr)):not(:lang(en)) .section-head h2,html:not(:lang(tr)):not(:lang(en)) .visit-lead h2{font-size:clamp(2.65rem,11.5vw,4.6rem)}html:not(:lang(tr)):not(:lang(en)) .appointment-summary h2{font-size:clamp(2.65rem,10vw,4.7rem);max-width:100%}}

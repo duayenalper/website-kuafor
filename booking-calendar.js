@@ -19,20 +19,19 @@
 
   const panel = section.querySelector('[data-schedule]');
   const link = panel.querySelector('[data-schedule-link]');
-  const english = document.documentElement.lang.startsWith('en');
+  const language = document.documentElement.lang;
+  const text = window.salonI18n;
   const booking = new URL(url.pathname, url.origin);
-  if (schedule) booking.searchParams.set('hl', english ? 'en' : 'tr');
+  if (schedule) booking.searchParams.set('hl', language);
   link.href = booking.href;
   panel.hidden = false;
-  section.querySelector('.appointment-copy').textContent = english
-    ? 'Choose a time with Google Calendar or ask the salon about a service on WhatsApp.'
-    : 'Google Takvim’den saatini seçebilir veya hizmetler hakkında WhatsApp’tan salona ulaşabilirsin.';
+  section.querySelector('.appointment-copy').textContent = text.calendarCopy;
 
   if (schedule) {
     booking.searchParams.set('gv', 'true');
     const frame = document.createElement('iframe');
     frame.className = 'appointment-calendar';
-    frame.title = english ? 'İsmail Gül Saloon — available appointments on Google Calendar' : 'İsmail Gül Saloon — Google Takvim randevu saatleri';
+    frame.title = text.calendarTitle;
     frame.loading = 'lazy';
     frame.referrerPolicy = 'no-referrer';
     frame.src = booking.href;

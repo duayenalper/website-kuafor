@@ -2,23 +2,8 @@
   const dialog = document.getElementById('ig-booking-sheet');
   if (!dialog) return;
 
-  const english = document.documentElement.lang.startsWith('en');
-  const locale = english ? 'en-GB' : 'tr-TR';
-  const text = english ? {
-    general: 'General appointment',
-    greeting: 'Hello, I’d like to book an appointment at İsmail Gül Saloon.',
-    service: 'Service: ',
-    day: 'Preferred day: ',
-    closing: 'Could you let me know your available times and the price?',
-    closedSunday: 'The salon is closed on Sundays. Please choose another day.'
-  } : {
-    general: 'Genel randevu',
-    greeting: 'Merhaba, İsmail Gül Saloon’dan randevu almak istiyorum.',
-    service: 'Hizmet: ',
-    day: 'Tercih ettiğim gün: ',
-    closing: 'Uygun saatleri ve işlem ücretini paylaşabilir misiniz?',
-    closedSunday: 'Salon pazar günleri kapalı. Lütfen başka bir gün seç.'
-  };
+  const text = window.salonI18n;
+  const locale = text.locale;
 
   const picker = dialog.querySelector('#ig-service');
   const dateField = dialog.querySelector('#ig-preferred-date');
