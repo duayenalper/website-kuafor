@@ -1,0 +1,65 @@
+/* RTL editions share the original photos and components; only direction and typography change. */
+@font-face{font-family:"Noto Naskh Arabic";src:url("assets/noto-naskh-arabic-regular.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Sans Arabic";src:url("assets/noto-sans-arabic-bold.woff") format("woff");font-weight:600 800;font-display:swap}
+html[dir="rtl"]{--display:"Noto Naskh Arabic",Instrument,Georgia,serif;--sans:"Noto Sans Arabic","DM Sans",Tahoma,Arial,sans-serif}
+html[dir="rtl"] body{text-align:start;line-height:1.75}
+html[dir="rtl"] :is(h1,h2,h3,.fx-kicker,.eyeline,.fx-terms,.scene-eyebrow,.fx-corner){letter-spacing:normal}
+html[dir="rtl"] :is(h1,h2,h3){line-height:1.24;hyphens:none;overflow-wrap:normal}
+html[dir="rtl"] :is(h1,h2,h3) em{font-style:normal}
+html[dir="rtl"] .scene-copy{left:var(--scene-gutter);right:var(--scene-gutter);margin-left:auto;margin-right:0;text-align:right}
+html[dir="rtl"] .scene-copy h1{font-size:clamp(4rem,min(9vw,14vh),9rem);line-height:1.15}
+html[dir="rtl"] .scene-description{margin-inline-start:0;margin-inline-end:auto;line-height:1.65}
+html[dir="rtl"] .scene-stage::after{background:linear-gradient(0deg,rgb(10 12 10 / .82),transparent 33%),linear-gradient(270deg,rgb(13 16 13 / .77),rgb(15 18 14 / .26) 43%,transparent 69%)}
+html[dir="rtl"] .ig-brand{direction:ltr;text-align:left;unicode-bidi:isolate;font-family:"DM Sans",Arial,sans-serif}
+html[dir="rtl"] .ig-wordmark strong,html[dir="rtl"] .ig-wordmark small{font-family:"DM Sans",Arial,sans-serif}
+html[dir="rtl"] .ig-language{margin-left:0;margin-inline-start:auto}
+html[dir="rtl"] .ig-language-options{right:auto;left:0}
+html[dir="rtl"] .ig-language-menu summary{font-family:"DM Sans",Arial,sans-serif}
+html[dir="rtl"] .skip-ig{left:auto;right:6px}
+html[dir="rtl"] .ig-sheet-close{right:auto;left:10px}
+html[dir="rtl"] .ig-sheet-mark{width:fit-content;margin:0 0 1.35rem auto;font-family:"DM Sans",Arial,sans-serif}
+html[dir="rtl"] .ig-sheet-body h2{font-size:clamp(2.5rem,6.5vw,4rem);line-height:1.2;letter-spacing:normal}
+html[dir="rtl"] .ig-sheet-fields select{padding-right:11px;padding-left:36px;background-position:left 12px center}
+html[dir="rtl"] .ig-sheet-fields input::-webkit-date-and-time-value{text-align:right}
+html[dir="rtl"] .ig-sheet-link{line-height:1.55}
+html[dir="rtl"] .ig-sheet-link small[dir="ltr"]{text-align:right}
+html[dir="rtl"] .visit-address{direction:ltr;text-align:right;unicode-bidi:isolate}
+html[dir="rtl"] .visit-hours dd,html[dir="rtl"] .visit-contacts strong{unicode-bidi:isolate}
+html[dir="rtl"] .visit-hours dd[dir="ltr"],html[dir="rtl"] .visit-contacts strong[dir="ltr"]{text-align:left}
+html[dir="rtl"] .footer-inner p{font-family:Instrument,Georgia,serif;text-align:right;unicode-bidi:isolate}
+html[dir="rtl"] .footer-inner>a{margin-left:0}
+html[dir="rtl"] .card-text p{line-height:1.65;max-width:36ch}
+html[dir="rtl"] .text-action{line-height:1.5}
+html[dir="rtl"] .fx-chapter .fx-mirror h3{left:auto;right:0;line-height:1.12;text-align:right}
+html[dir="rtl"] .fx-corner.left{left:auto;right:10px}
+html[dir="rtl"] .fx-corner.right{right:auto;left:10px}
+html[dir="rtl"] .fx-compare .fx-layer{clip-path:inset(0 0 0 calc(100% - var(--fx-split)))}
+/* Reveal from right to left while keeping both original photo layers registered. */
+@media (min-height:320px) and (prefers-reduced-motion:no-preference){
+  html[dir="rtl"].has-scroll-scenes .scene-veil{
+    --rtl-edge:calc(100% - var(--cut-edge));
+    clip-path:polygon(
+      var(--rtl-edge) 0,0 0,0 100%,var(--rtl-edge) 100%,
+      var(--rtl-edge) calc(var(--scene-rule-y) + 6px),
+      max(0%,calc(var(--rtl-edge) - clamp(32px,3.5vw,64px))) var(--scene-rule-y),
+      var(--rtl-edge) calc(var(--scene-rule-y) - 6px));
+  }
+  html[dir="rtl"].has-scroll-scenes .scene-scissors{left:auto;right:calc(var(--cut-edge) + var(--scissors-width) * var(--scissor-exit));transform:translate(48%,-50%) scaleX(-1)}
+  html[dir="rtl"] .mirror-window{transform:translateX(calc(100% - var(--mirror-reveal)))}
+  html[dir="rtl"] .mirror-register{transform:translateX(calc(var(--mirror-reveal) - 100%))}
+  html[dir="rtl"].has-scroll-scenes .mirror-track:not([data-reveal-finished]) .mirror-window::after{right:auto;left:0}
+}
+@media(max-width:760px){
+  html[dir="rtl"] .scene-stage::after{background:linear-gradient(0deg,rgb(9 11 10 / .9),rgb(9 11 10 / .72) 23%,rgb(10 13 10 / .20) 54%,transparent 78%),linear-gradient(270deg,rgb(12 15 12 / .24),transparent 75%)}
+  html[dir="rtl"] .scene-copy h1{font-size:clamp(3.6rem, min(15vw,12vh),7.5rem)}
+  html[dir="rtl"] .fx-prec-inner h3{font-size:clamp(2.8rem,10vw,5rem)}
+  html[dir="rtl"] .fx-chapter .fx-mirror h3{font-size:clamp(2.8rem,11vw,5rem)}
+  html[dir="rtl"] .ig-tabs a{font-size:.72rem;line-height:1.2}
+  html[dir="rtl"] .ig-tabs .ig-call{font-size:.78rem}
+}
+@media(max-height:430px){
+  html[dir="rtl"] .scene-copy h1{font-size:clamp(2.2rem,10vh,3rem);line-height:1.12}
+  html[dir="rtl"] .scene-description{font-size:.84rem;line-height:1.3}
+  html[dir="rtl"] .fx-chapter .fx-mirror h3{font-size:clamp(2rem,7vh,3rem)}
+}
+@media(prefers-reduced-motion:reduce){html[dir="rtl"] .fx-compare .fx-layer{clip-path:none}}
